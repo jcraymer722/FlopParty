@@ -314,7 +314,7 @@ T.ShaderChunk.tonemapping_fragment=`#ifdef STANDARD
 #endif
 {vec3 gc=clamp(gl_FragColor.rgb,0.,1.);float gl=dot(gc,vec3(.3,.59,.11));gc=mix(vec3(gl),gc,1.04);gl_FragColor.rgb=mix(gc,gc*gc*(3.-2.*gc),.42);}
 `+T.ShaderChunk.tonemapping_fragment;
-const hemi=new T.HemisphereLight('#ffffff','#c9bcae',.5),sun=new T.DirectionalLight('#fff1d8',.6);sun.position.set(-11,24,12);sun.castShadow=true;sun.shadow.mapSize.set(coarse?1024:2048,coarse?1024:2048);Object.assign(sun.shadow.camera,{left:-19,right:19,top:19,bottom:-19,near:1,far:60});sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;scene.add(hemi,sun,sun.target);
+const hemi=new T.HemisphereLight('#ffffff','#c9bcae',.5),sun=new T.DirectionalLight('#fff1d8',.6);sun.position.set(-11,24,12);sun.castShadow=true;sun.shadow.mapSize.set(coarse?1536:2048,coarse?1536:2048);Object.assign(sun.shadow.camera,{left:-19,right:19,top:19,bottom:-19,near:1,far:60});sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;scene.add(hemi,sun,sun.target);
 const mats={};const mat=(c,o={})=>{const k=c+JSON.stringify(o);return mats[k]||(mats[k]=Object.assign(new T.MeshStandardMaterial({color:c,roughness:.55,...o}),{keep:true}))};
 const mesh=(g,m,x=0,y=0,z=0,par)=>{const o=new T.Mesh(g,typeof m==='string'?mat(m):m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;par&&par.add(o);return o};
 // a cube with soft edges, shared by every box in the game
@@ -326,7 +326,7 @@ const pineMat=Object.assign(new T.MeshLambertMaterial({vertexColors:true}),{keep
 const geo={pine:pineGeo(coarse?18:24),pinelo:pineGeo(12),sph:new T.SphereGeometry(1,24,16),cyl:new T.CylinderGeometry(1,1,1,36),box:softBox(.1),cone:new T.ConeGeometry(1,1,26),lo:new T.SphereGeometry(1,12,8),lb:new T.SphereGeometry(1,8,5),lc:new T.ConeGeometry(1,1,18)};for(const k in geo)geo[k].keep=true;
 const ball=(c,r,x,y,z,p)=>{const o=mesh(r<.25?geo.lo:geo.sph,c,x,y,z,p);o.scale.setScalar(r);if(r<.07)o.castShadow=false;return o},cyl=(c,r,h,x,y,z,p)=>{const o=mesh(geo.cyl,c,x,y,z,p);o.scale.set(r,h,r);return o},box=(c,w,h,d,x,y,z,p)=>{const o=mesh(geo.box,c,x,y,z,p);o.scale.set(w,h,d);return o};
 function wipe(g){g.traverse(o=>{if(o.geometry&&!o.geometry.keep)o.geometry.dispose();if(o.material)for(const m of[].concat(o.material))if(!m.keep){m.map&&m.map.dispose();m.dispose()}});while(g.children.length)g.remove(g.children[0])}
-function canvasTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.anisotropy=4;return t}
+function canvasTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.anisotropy=8;return t}
 const world=new T.Group(),boardG=new T.Group(),arena=new T.Group(),folk=new T.Group();scene.add(world,boardG,arena,folk);
 
 function topTex(id){const M=MAPS[id],N=1024,k=2;return canvasTex(N,N,(x,w)=>{const dots=(n,c,a,b,o0,o1)=>{x.fillStyle=c;for(let i=0;i<n;i++){x.globalAlpha=rnd(o0,o1);x.beginPath();x.arc(rnd(w),rnd(w),rnd(a,b),0,TAU);x.fill()}x.globalAlpha=1},blot=(n,c,a,b,o)=>{for(let i=0;i<n;i++){const X=rnd(w),Y=rnd(w),R=rnd(a,b),g=x.createRadialGradient(X,Y,0,X,Y,R);g.addColorStop(0,c);g.addColorStop(1,'rgba(0,0,0,0)');x.globalAlpha=o;x.fillStyle=g;x.fillRect(X-R,Y-R,R*2,R*2)}x.globalAlpha=1},curve=(c,lw,l0,l1,wob,o)=>{const a=rnd(w),b=rnd(w),l=rnd(l0,l1),t=rnd(TAU);x.globalAlpha=o;x.strokeStyle=c;x.lineWidth=lw;x.beginPath();x.moveTo(a,b);x.quadraticCurveTo(a+Math.cos(t)*l*.5+rnd(-wob,wob),b+Math.sin(t)*l*.5+rnd(-wob,wob),a+Math.cos(t)*l,b+Math.sin(t)*l);x.stroke();x.globalAlpha=1};x.fillStyle=M.top;x.fillRect(0,0,w,w);x.lineCap='round';
@@ -408,7 +408,7 @@ const MATK=['rubber','denim','foam','slime','felt','velvet','gum','dough'];
 const MATP={rubber:[2.1,.010,.42,.05],denim:[2.6,.011,.92,.12],foam:[1.5,.011,.97,.08],slime:[1.1,.030,.1,.28],felt:[2.2,.012,1,.42],velvet:[1.5,.005,.95,.95],gum:[1.3,.020,.26,.12],dough:[1.6,.016,.86,.1]};
 const DTEX={};let nseed=7;
 function pnoise(){const s=nseed++*91.7,h=(x,y)=>{const v=Math.sin(x*127.1+y*311.7+s)*43758.5453;return v-Math.floor(v)};return(u,v,fx,fy=fx)=>{const x=u*fx,y=v*fy,X=Math.floor(x),Y=Math.floor(y);let a=x-X,b=y-Y;a=a*a*(3-2*a);b=b*b*(3-2*b);const X1=(X+1)%fx,Y1=(Y+1)%fy,p=h(X,Y),q=h(X1,Y),r=h(X,Y1),t=h(X1,Y1);return p+(q-p)*a+(r-p)*b+(p-q-r+t)*a*b}}
-function detail(kind){if(DTEX[kind])return DTEX[kind];const N=coarse?128:256,f=N/256,A=pnoise(),B=pnoise(),C=pnoise(),q=n=>Math.max(2,Math.round(n*f)),c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d'),im=x.createImageData(N,N),d=im.data;
+function detail(kind){if(DTEX[kind])return DTEX[kind];const N=256,f=1,A=pnoise(),B=pnoise(),C=pnoise(),q=n=>Math.max(2,Math.round(n*f)),c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d'),im=x.createImageData(N,N),d=im.data;
  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const u=i/N,v=j/N;let r=.5,g=.5;
   if(kind==='rubber'){r=.5+.14*(A(u,v,q(70))-.5);const s=B(u,v,6)*C(u,v,9,q(34));if(s>.43)r+=.2;g=.5+.3*(A(u,v,q(60))-.5)-(s>.43?.3:0)}
   else if(kind==='denim'){const w=((i+j)%8)<4?1:0,t=(i%4)<2?1:0;r=.4+.2*w+.07*t+.16*(A(u,v,q(100))-.5)+.34*(B(u,v,4)-.5);g=w*.7+t*.3}
@@ -420,22 +420,24 @@ function detail(kind){if(DTEX[kind])return DTEX[kind];const N=coarse?128:256,f=N
   else if(kind==='dough'){const o=A(u,v,8),k=Math.abs(o-.5)<.03;r=.5+.18*(B(u,v,5)-.5)+(C(u,v,q(64))>.78?.2:0)-(k?.24:0);g=k?0:.6+.3*B(u,v,q(30))}
   else{r=.5+.42*(A(u,v,8)-.5)+.3*(B(u,v,q(40))-.5)+.28*(C(u,v,q(110))-.5);g=r}
   const o=(j*N+i)*4;d[o]=clamp(r,0,1)*255;d[o+1]=clamp(g,0,1)*255;d[o+2]=0;d[o+3]=255}
- x.putImageData(im,0,0);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=2;return DTEX[kind]=t}
-const flat=t=>{t.generateMipmaps=false;t.minFilter=T.LinearFilter;return t};
+ x.putImageData(im,0,0);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;return DTEX[kind]=t}
+const W2=ren.capabilities.isWebGL2,flat=t=>{if(!W2){t.generateMipmaps=false;t.minFilter=T.LinearFilter}t.anisotropy=8;return t};
 function skinShader(sh){Object.assign(sh.uniforms,this.userData.u);
  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 cyl;attribute float part;varying vec3 vC;varying float vP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvC=cyl;vP=part;');
  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D tD,tO,tF;uniform vec4 uM;uniform float uE;varying vec3 vC;varying float vP;').replace('#include <color_fragment>',`#include <color_fragment>
   vec2 sd=normalize(vC.xy+vec2(1e-5));bool bd=vP<.5;float sr=bd?.33:.15,sl=bd?1.7:.62;vec3 rp=vec3(sd.x*sr,vC.z*sl+vP*1.7,sd.y*sr);
   vec2 dt=(texture2D(tD,rp.zy*uM.x)*sd.x*sd.x+texture2D(tD,rp.xy*uM.x)*sd.y*sd.y).rg;
   vec3 sk=diffuseColor.rgb*(.5+dt.r);float an=atan(sd.x,sd.y),cu=.5-an/6.28319;
-  vec4 co=texture2D(tO,bd?vec2(cu,.5+.5*clamp(vC.z,.004,.996)):vec2(clamp(cu,.004,.996)*.5+(vP>1.5?.5:0.),.5*(1.-clamp(vC.z,.006,.994))));
+  vec2 qx=dFdx(sd),qy=dFdy(sd);float ax=qx.x*sd.y-qx.y*sd.x,ay=qy.x*sd.y-qy.y*sd.x,zx=dFdx(vC.z),zy=dFdy(vC.z);
+  vec2 cuv=bd?vec2(cu,.5+.5*clamp(vC.z,.004,.996)):vec2(clamp(cu,.004,.996)*.5+(vP>1.5?.5:0.),.5*(1.-clamp(vC.z,.006,.994)));
+  vec4 co=${W2?'textureGrad(tO,cuv,vec2(ax*(bd?-.159:-.08),zx*.5)*.8,vec2(ay*(bd?-.159:-.08),zy*.5)*.8)':'texture2D(tO,cuv)'};
   sk=mix(sk,co.rgb*(.72+.56*dt.r),co.a);float cl=co.a;
-  if(bd){vec2 fu=vec2(.5-an/2.05,(vC.z-.625)/.27);if(fu.x>.01&&fu.x<.99&&fu.y>.01&&fu.y<.99){vec4 fc=texture2D(tF,vec2((fu.x+uE)/6.,fu.y));sk=mix(sk,fc.rgb,fc.a);cl=max(cl,fc.a);}}
+  if(bd){vec2 fu=vec2(.5-an/2.05,(vC.z-.625)/.27);if(fu.x>.01&&fu.x<.99&&fu.y>.01&&fu.y<.99){vec4 fc=${W2?'textureGrad(tF,vec2((fu.x+uE)/6.,fu.y),vec2(ax*-.0813,zx*3.7)*.7,vec2(ay*-.0813,zy*3.7)*.7)':'texture2D(tF,vec2((fu.x+uE)/6.,fu.y))'};sk=mix(sk,fc.rgb,fc.a);cl=max(cl,fc.a);}}
   sk*=mix(.66,1.,smoothstep(0.,.42,vP>1.5?1.-vC.z:bd?vC.z*1.6:1.));
-  diffuseColor.rgb=sk;float hg=dt.g*uM.y*(1.-.55*cl);`)
+  diffuseColor.rgb=sk;float hg=dt.g*uM.y*${coarse?'.55':'1.'}*(1.-.55*cl);`)
  .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(uM.z,.84,cl);')
  .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
-  {vec3 px=dFdx(-vViewPosition),py=dFdy(-vViewPosition),r1=cross(py,normal),r2=cross(normal,px);float de=dot(px,r1);vec3 gr=sign(de)*(dFdx(hg)*r1+dFdy(hg)*r2);normal=normalize(abs(de)*normal-gr);}`)
+  {vec3 px=dFdx(-vViewPosition),py=dFdy(-vViewPosition),r1=cross(py,normal),r2=cross(normal,px);float de=dot(px,r1);vec3 gr=sign(de)*(dFdx(hg)*r1+dFdy(hg)*r2);float ed=smoothstep(.08,.4,dot(normal,normalize(vViewPosition)));vec3 nn=abs(de)*normal-gr*ed;normal=dot(nn,nn)>1e-14&&ed>0.?normalize(nn):normal;}`)
  .replace('gl_FragColor = vec4( outgoingLight','{float fz=1.-saturate(dot(normal,normalize(vViewPosition)));outgoingLight+=uM.w*(1.-cl)*fz*fz*diffuseColor.rgb;}\ngl_FragColor = vec4( outgoingLight')}
 /* ---- faces: six expressions side by side. 0 bored, 1 blink, 2 panic, 3 dazed, 4 smug, 5 angry ---- */
 const INK='#17100e';
@@ -526,7 +528,7 @@ class Flop{
   this.kind=MATK[Math.max(0,COLORS.findIndex(c=>c[1]===color))];const mt=new T.MeshStandardMaterial({vertexColors:true,roughness:.42});mt.extensions={derivatives:true};mt.userData.u={tD:{value:detail(this.kind)},tO:{value:null},tF:{value:null},uM:{value:new T.Vector4(...MATP[this.kind])},uE:{value:0}};mt.onBeforeCompile=skinShader;this.skin=new T.Mesh(g,mt);this.skin.castShadow=this.skin.receiveShadow=true;this.skin.frustumCulled=false;
   this.face=new T.Group();this.chest=new T.Group();this.hip=new T.Group();this.root=new T.Group();this.root.add(this.skin,this.face,this.chest,this.hip);for(const q of[this.face,this.chest,this.hip])q.matrixAutoUpdate=false;folk.add(this.root);this.dress(L||PLAIN)}
  dress(L){this.look=L;this.S=SHAPE[L.body];this.spin=null;wipe(this.face);wipe(this.chest);wipe(this.hip);const c=this.g.attributes.color,a=new T.Color(this.color),w=this.color===COLORS[7][1],b=L.pat==='candy'?new T.Color(w?'#d3122f':'#ffffff'):L.pat==='bumble'?new T.Color('#2b2726'):w?new T.Color('#93a4b3'):a.clone().lerp(new T.Color('#ffffff'),.68),F=PATF[L.pat];let o=0;const fill=(s,r,body,n)=>{for(let i=0;i<=s;i++)for(let j=0;j<r;j++,o++){const q=F(body,body?i*16/18|0:i*.8|0,body?j*14/18:j*8/12,n)?b:a;c.setXYZ(o,q.r,q.g,q.b)}};fill(18,18,true,0);for(let n=0;n<4;n++)fill(10,12,false,n);c.needsUpdate=true;
-  const u=this.skin.material.userData.u;u.tO.value&&u.tO.value.dispose();u.tF.value&&u.tF.value.dispose();const fit=FITS[L.fit];u.tO.value=flat(canvasTex(fit?512:4,fit?512:4,x=>{if(fit)drawFit(x,L.fit,this.color)}));u.tF.value=flat(canvasTex(1152,128,x=>drawFace(x,L.face)));
+  const u=this.skin.material.userData.u;u.tO.value&&u.tO.value.dispose();u.tF.value&&u.tF.value.dispose();const fit=FITS[L.fit];u.tO.value=flat(canvasTex(fit?1024:4,fit?1024:4,x=>{if(fit){x.scale(2,2);drawFit(x,L.fit,this.color)}}));u.tF.value=flat(canvasTex(2304,256,x=>{x.scale(2,2);drawFace(x,L.face)}));
   const hr=this.S.r(.86),f=this.fg=new T.Group();f.scale.setScalar(hr);this.face.add(f);const F2=L.face;
   if(F2==='rednose')ball('#c81e1e',.085,0,-.05,.335,f);
   if(F2==='carrot'){const n=mesh(geo.cone,'#d9661a',0,-.04,.48,f);n.rotation.x=Math.PI/2;n.scale.set(.06,.34,.06)}
@@ -1383,10 +1385,10 @@ function pollPads(){let ch=false;const now=performance.now();for(const g of padL
 /* ============================================================ CAMERA, HUD, LOOP */
 let W=1,H=1,pad={r:0,b:0,t:0};
 // If frames run long the picture drops a little resolution; it climbs back when there is room.
-let Q=1,qa=0,qn=0,qgood=0,qcap=9,half=false,lowN=0;const setRes=()=>ren.setPixelRatio(Math.min((devicePixelRatio||1),(coarse?1.35:1.5)*Math.max(1,Q),Math.sqrt(2.8e6*Math.max(1,Q*Q)/(innerWidth*innerHeight)))*Math.min(1,Q)),resize=()=>{setRes();ren.setSize(W,H,false)};
-function gfx(){half=cfg.gfx==='smooth';Q=cfg.gfx==='smooth'?.8:cfg.gfx==='sharp'?1.33:1;qcap=9;qa=qn=qgood=lowN=0;setSh(cfg.gfx==='sharp'||cfg.gfx==='auto'&&shMem)}
+let Q=1,qa=0,qn=0,qgood=0,qcap=9,half=false,lowN=0;const setRes=()=>ren.setPixelRatio(Math.min((devicePixelRatio||1),(coarse?1.35:1.5)*Math.max(1,Q),Math.sqrt(2.8e6*Math.max(1,Q*Q)/(innerWidth*innerHeight)))*Math.min(1,Q)),QM=1.5,fullQ=()=>Math.min(QM,Math.max(1,(devicePixelRatio||1)/(coarse?1.35:1.5))),resize=()=>{setRes();ren.setSize(W,H,false)};
+function gfx(){half=cfg.gfx==='smooth';Q=cfg.gfx==='smooth'?.9:cfg.gfx==='sharp'?QM:clamp(cfg.q||fullQ(),.7,fullQ());qcap=9;qa=qn=qgood=lowN=0;setSh(cfg.gfx==='sharp'||cfg.gfx==='auto'&&shMem)}
 function quality(ms){if(cfg.gfx!=='auto'||half||ms>600||paused||document.hidden)return;qa+=ms;if(++qn<45)return;const a=qa/qn;qa=qn=0;
- if(a>20.5){qgood=0;if(shOK){shMem=false;setSh(false);return}if(Q>.55){qcap=Q;Q=Math.max(.55,Q*.84);resize()}else if(++lowN>3){half=true;Q=.7;resize()}}else{lowN=0;if(a<17.6){if(++qgood>8&&Q<1.33&&Q*1.11<qcap){Q=Math.min(1.33,Q*1.11);qgood=0;resize()}}else qgood=0}}
+ if(a>20.5){qgood=0;if(Q>1.001){qcap=Q;Q=Math.max(1,Q*.87);cfg.q=Q;save();resize();return}if(shOK){shMem=false;setSh(false);return}if(Q>.55){qcap=Q;Q=Math.max(.55,Q*.84);resize()}else if(++lowN>3){half=true;Q=.7;resize()}}else{lowN=0;if(a<17.6){if(++qgood>8&&Q<fullQ()-.01&&Q*1.11<qcap){Q=Math.min(fullQ(),Q*1.11);cfg.q=Math.max(1,Q);save();qgood=0;resize()}}else qgood=0}}
 function layout(){W=innerWidth;H=innerHeight;setRes();ren.setSize(W,H,false);const m=inMenu();pad={r:m&&W>880?410:0,b:m?(W>880?0:H*.62-20):cfg.slots.includes('touch')&&H>W?H*.31:56,t:!m&&cfg.slots.includes('touch')&&H>W?120:0};cam.aspect=W/H;cam.setViewOffset(W,H,pad.r/2,(pad.b-pad.t)/2,W,H);cam.updateProjectionMatrix()}
 addEventListener('resize',layout);
 // Phones: two thumbs on the glass read as a pinch, and the page could get stuck zoomed in. Block it, and undo it if it still happens.
