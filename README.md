@@ -4,6 +4,10 @@
 
 A floppy party game for 1 to 8 players and bots, with five maps and seventeen minigames. Arena maps share one screen. Run maps and big maps — a giant living room, a full-size ice rink, and a snowy backyard football field — put the camera behind you, with split screen for two or more players. Big maps can be played solo or in teams. Works offline once it's added to the home screen.
 
+**Snowball Run** (downhill race): beat everyone to the cabin before the giant snowball gets you. Cross the rope bridge or jump the chasm, skid round the ice bend, hop the logs and stumps, dodge the pines and barrels, and keep clear of the yeti. It always plays on the snowy mountain, whichever map is picked.
+
+**Tree Climb** (race to the star): run the plank ramp up a giant Christmas tree, climb the ladders, jump the ornaments and the gaps. Hold Special to swing a string of lights, throw it over the ledge above and climb it up a whole level. The angry snowman at the top throws giant snowballs, so get out of the ring before one lands. It is day or night on the tree to match your clock.
+
 **Backyard Blitz** (backyard football): two linemen a side hold the line while you play quarterback, receiver or defense. Jump snaps the ball, and the defense has to count two Mississippi before it can rush. Point your vision cone at a receiver: a green ring means he catches it. Playing alone, you take over the receiver. With two players on a team, one throws and the other runs, and they trade after every touchdown. Run it in, hurdle tacklers, and watch out for gnomes, lawnmowers and grills downfield. Every score is followed by a kickoff return. First to 35, or five minutes of play. **Bonehead Hockey**: a five-minute match on skates with penguin goalies that make saves (and mistakes).
 
 Music: "Sludge Bells", a trap version of Carol of the Bells made for this game. It speeds up and slows down with the action.
