@@ -4,6 +4,8 @@
 
 A floppy party game for 1 to 8 players and bots, with five maps and seventeen minigames. Arena maps share one screen. Run maps and big maps — a giant living room, a full-size ice rink, and a snowy backyard football field — put the camera behind you, with split screen for two or more players. Big maps can be played solo or in teams. Works offline once it's added to the home screen.
 
+**FlopMode** (test, North Pole only): in the lobby set Map to North Pole and View to FlopMode. The nine arena games then play from behind your puppet on a map about twice as wide, with split screen for two or more players. Arena Mode is the usual shared screen.
+
 **Snowball Run** (downhill race): beat everyone to the cabin before the giant snowball gets you. Cross the rope bridge or jump the chasm, skid round the ice bend, hop the logs and stumps, dodge the pines and barrels, and keep clear of the yeti. It always plays on the snowy mountain, whichever map is picked.
 
 **Tree Climb** (race to the star): run the plank ramp up a giant Christmas tree, climb the ladders, jump the ornaments and the gaps. Hold Special to swing a string of lights, throw it over the ledge above and climb it up a whole level. The angry snowman at the top throws giant snowballs, so get out of the ring before one lands. It is day or night on the tree to match your clock.
