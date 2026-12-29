@@ -22,6 +22,8 @@ A floppy party game for 1 to 8 players and bots, with five maps and eighteen min
 
 **Backyard Blitz** (backyard football): two linemen a side hold the line while you play quarterback, receiver or defense. Jump snaps the ball, and the defense has to count two Mississippi before it can rush. Point your vision cone at a receiver: a green ring means he catches it. Playing alone, you take over the receiver. With two players on a team, one throws and the other runs, and they trade after every touchdown. Run it in, hurdle tacklers, and watch out for gnomes, lawnmowers and grills downfield. Every score is followed by a kickoff return. First to 35, or five minutes of play. **Bonehead Hockey**: a five-minute match on skates with penguin goalies that make saves (and mistakes).
 
+**Speed:** furry costumes are the heaviest thing on screen, so the DRAWING LESS block in index.html skips puppets no camera sees, leaves fur out of the shadow pass, and gives puppets that are small on screen fewer fur layers. The lobby always gets full fur. Shaders and face sheets are kept between games. Add `?debug` to the address to see shader errors.
+
 Music: "Sludge Bells", a trap version of Carol of the Bells made for this game. It speeds up and slows down with the action.
 
 Play: https://jcraymer722.github.io/FlopParty/
