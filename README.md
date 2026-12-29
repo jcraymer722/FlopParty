@@ -4,9 +4,11 @@
 
 A floppy party game for 1 to 8 players and bots, with five maps and eighteen minigames. Arena maps share one screen. Run maps and big maps — a giant living room, a full-size ice rink, and a snowy backyard football field — put the camera behind you, with split screen for two or more players. Big maps can be played solo or in teams. Works offline once it's added to the home screen.
 
+**Maps keep their own games:** eight arena games play on every map in that map's look. North Pole adds Snowball Fight, Snowball Run, Tree Climb and the living room, rink and backyard games. Splash Deck adds Beach Ball Run. Hot Soup and Moon Motel have arenas only until their races are built. The list is `HOME` in index.html.
+
 **FlopMode** (test, North Pole only): in the lobby set Map to North Pole and View to FlopMode. The nine arena games then play from behind your puppet on a map about twice as wide, with split screen for two or more players. Arena Mode is the usual shared screen.
 
-**Snowball Run** (downhill race): beat everyone to the cabin before the giant snowball gets you. Cross the rope bridge or jump the chasm, skid round the ice bend, hop the logs and stumps, dodge the pines and barrels, and keep clear of the yeti. It always plays on the snowy mountain, whichever map is picked.
+**Snowball Run** (downhill race): beat everyone to the cabin before the giant snowball gets you. Cross the rope bridge or jump the chasm, skid round the ice bend, hop the logs and stumps, dodge the pines and barrels, and keep clear of the yeti.
 
 **Beach Ball Run** (downhill race): a closed-for-winter boardwalk with a giant patched beach ball behind you. Run through the sandcastle before the ball flattens it, launch off the surfboards, hop or slide under the barricades, cross the rope pier, keep your feet where the tide has washed over the boards, and get past the hermit crab before it grabs you.
 
