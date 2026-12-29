@@ -4,7 +4,7 @@
 
 A floppy party game for 1 to 8 players and bots, with five maps and eighteen minigames. Arena maps share one screen. Run maps and big maps — a giant living room, a full-size ice rink, and a snowy backyard football field — put the camera behind you, with split screen for two or more players. Big maps can be played solo or in teams. Works offline once it's added to the home screen.
 
-**Maps keep their own games:** eight arena games play on every map in that map's look. North Pole adds Snowball Fight, Snowball Run, Tree Climb and the living room, rink and backyard games. Splash Deck adds Beach Ball Run. Hot Soup and Moon Motel have arenas only until their races are built. The list is `HOME` in index.html.
+**Maps keep their own games:** eight arena games play on North Pole, Splash Deck, Hot Soup and Moon Motel in that map's look. North Pole adds Snowball Fight, Snowball Run and Tree Climb. Home for the Holidays has only the big maps: the living room, rink and backyard games. Splash Deck adds Beach Ball Run. Hot Soup and Moon Motel have arenas only until their races are built. The list is `HOME` in index.html.
 
 **FlopMode** (test, North Pole and Splash Deck): in the lobby set Map to North Pole or Splash Deck and View to FlopMode. That map's arena games then play from behind your puppet on a map about twice as wide, with split screen for two or more players. Arena Mode is the usual shared screen.
 
