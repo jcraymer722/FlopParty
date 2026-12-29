@@ -1225,11 +1225,12 @@ sweep:{name:'Skip the Spinner',how:'Jump the low red bar. Flatten under the high
  show(){const f=this.warn>0&&(this.warn*12|0)%2;for(const s of this.b){s.g.rotation.y=-s.a;s.g.position.y=s.h;s.g.scale.set(1,f?1.7:1,f?1.7:1)}},
  bot(p,dt){const a=p.ai,K=this.k||1,r=hyp(p.x,p.z);if(!a.r||(a.rt-=dt)<0){a.r=(Math.random()<.14?7.3:rnd(3,5.4))*K;a.rt=rnd(4,8)}const f=this.fl.find(f=>f.t<.9&&hyp(f.x-p.x,f.z-p.z)<(K>1?3.2:2));const q=near(p,alive());if(f){const d=hyp(p.x-f.x,p.z-f.z)||1;p.in.x=(p.x-f.x)/d;p.in.z=(p.z-f.z)/d;if(r>6.4*K){p.in.x=-p.x/r;p.in.z=-p.z/r}}else if(Math.abs(r-a.r)>.7)steer(p,p.x/r*a.r,p.z/r*a.r,.3);else{p.in.x=p.in.z=0;if(q&&hyp(q.x-p.x,q.z-p.z)<1.5&&this.t>4)botShove(p,q,dt,1)}
   a.dk=(a.dk||0)-dt;if(a.dk>0)p.in.kh=true;if(r>6.6*K)return;this.b.forEach((s,i)=>{if(!s.on||Math.abs(s.w)<.3)return;const d=((Math.atan2(p.z,p.x)-s.a)*Math.sign(s.w)%Math.PI+Math.PI)%Math.PI,t=d/Math.abs(s.w),k='d'+i;if(t>.4)a[k]=null;else if(t<.26&&a[k]==null){a[k]=Math.random()>(.13-.11*cfg.skill)+Math.max(0,Math.abs(s.w)-1.9)*(.17-.12*cfg.skill);if(a[k])s.hi?a.dk=.42:p.in.j=true}})}},
-coins:{name:'Coin Rain',how:'Get the most coins. Presents are worth 3. Shove people to make them drop some.',move:'puff',kind:'score',unit:'coins',time:70,view:[8.8,8.3],set:{R:8,k:'a'},wall:7.6,
+/* what falls on each map. u: what people are counting, s: the small ones (1 point), B and b: the big ones (3 points), f: size */
+coins:{name:'Stuff Storm',get how(){const S=storm();return`Grab the most ${S.u}. ${S.B} are worth 3. Shove people to make them drop some.`},move:'puff',kind:'score',get unit(){return storm().u},time:70,view:[8.8,8.3],set:{R:8,k:'a'},wall:7.6,
  build(){disc(7.9,arena);fence(7.6,arena);this.c=[];this.sp=0;ringSpawn(5)},ground(){return 0},
- drop(x,y,z,big,vx=0,vz=0,vy=0){let m;const s=(big?.62:.36)*(this.k>1?1.4:1);if(big&&this.mkGift)m=this.mkGift(x,y,z);else if(this.mkCoin)m=this.mkCoin(s,x,y,z);else if(big){m=gift(arena,pickOne(['#d3122f','#1f9a58','#2377f2']),'#ffd23e',.95,x,y,z)}else{m=mesh(geo.cyl,gold,x,y,z,arena);m.scale.set(s,.12,s);m.rotation.x=Math.PI/2}this.c.push({m,x,y,z,vx,vy,vz,v:big?3:1,s,l:this.k>1?13:9,a:0})},
- tick(dt){const K=this.k||1;if(this.left<20&&!this.rush){this.rush=true;say('Double rain!',1.2);snd.go()}if(this.left<47&&!this.pd){this.pd=true;say('Present drop!',1.2);snd.go();for(let i=0;i<8;i++){const a=i/8*TAU;this.drop(Math.cos(a)*4.6*K,9+i*.7,Math.sin(a)*4.6*K,true)}}this.sp-=dt*(1+P.length*.22)*(this.rush?2:1)*(K>1?1.45:1);if(this.sp<0&&this.left>1.5){this.sp=.62;const a=rnd(TAU),r=Math.sqrt(Math.random())*6.6*K;this.drop(Math.cos(a)*r,11,Math.sin(a)*r,Math.random()<.14)}
-  this.c=this.c.filter(c=>{c.a+=dt;c.l-=dt;c.vy-=16*dt;c.x+=c.vx*dt;c.z+=c.vz*dt;c.y+=c.vy*dt;const h=c.s+.05;if(c.y<h){c.y=h;c.vy*=-.35;c.vx*=.8;c.vz*=.8}const r=hyp(c.x,c.z);if(r>7*K){c.x*=7*K/r;c.z*=7*K/r}c.m.position.set(c.x,c.y,c.z);if(c.v>1){c.m.rotation.y=c.a*2;c.m.position.y-=.5}else c.m.rotation.z=c.a*3;c.m.visible=c.l>2||(c.l*8|0)%2===0;
+ drop(x,y,z,big,vx=0,vz=0,vy=0){const S=storm(),s=(big?.62:.36)*(this.k>1?1.4:1),k=pickOne(big?S.b:S.s),f=big?2.1:S.f||2.5,m=!big&&this.mkSmall?this.mkSmall():stuffMesh(k);m.scale.setScalar(s*f);m.position.set(x,y,z);m.rotation.set(rnd(-.5,.5)*(big?.25:1),rnd(TAU),rnd(-.5,.5)*(big?.25:1));if(big&&this.mkBig)this.mkBig(m);this.c.push({m,k,x,y,z,vx,vy,vz,v:big?3:1,s,l:this.k>1?13:9,a:0})},
+ tick(dt){const K=this.k||1;if(this.left<20&&!this.rush){this.rush=true;say('Double storm!',1.2);snd.go()}if(this.left<47&&!this.pd){this.pd=true;say(storm().B+'!',1.2);snd.go();for(let i=0;i<8;i++){const a=i/8*TAU;this.drop(Math.cos(a)*4.6*K,9+i*.7,Math.sin(a)*4.6*K,true)}}this.sp-=dt*(1+P.length*.22)*(this.rush?2:1)*(K>1?1.45:1);if(this.sp<0&&this.left>1.5){this.sp=.62;const a=rnd(TAU),r=Math.sqrt(Math.random())*6.6*K;this.drop(Math.cos(a)*r,11,Math.sin(a)*r,Math.random()<.14)}
+  this.c=this.c.filter(c=>{c.a+=dt;c.l-=dt;c.vy-=16*dt;c.x+=c.vx*dt;c.z+=c.vz*dt;c.y+=c.vy*dt;const h=c.s+.05;if(c.y<h){c.y=h;c.vy*=-.35;c.vx*=.8;c.vz*=.8}const r=hyp(c.x,c.z);if(r>7*K){c.x*=7*K/r;c.z*=7*K/r}c.m.position.set(c.x,c.y,c.z);c.m.position.y+=c.s*(c.v>1?.12:.36);c.m.rotation.y+=dt*(c.v>1?2:3);c.m.visible=c.l>2||(c.l*8|0)%2===0;
    if(c.a>.35)for(const p of P)if(!p.stun&&hyp(p.x-c.x,p.z-c.z)<.6+c.s+p.puff*.85&&Math.abs(p.y+.7-c.y)<1.3+p.puff*.9){p.score+=c.v;hudDirty=true;snd.coin();pop(p,'+'+c.v);arena.remove(c.m);return false}
    if(c.l<0){arena.remove(c.m);return false}return true})},
  onHit(p,q){const n=Math.min(q.score,q.puff>.4?6:3);q.score-=n;for(let i=0;i<n;i++){const a=rnd(TAU);this.drop(q.x,1.4,q.z,false,Math.cos(a)*4,Math.sin(a)*4,6)}hudDirty=true},
@@ -1917,11 +1918,10 @@ flopGame('sweep',{k:1.98,R:16.2,
  goal(p){const n=this.next(p);return n?{x:n.x,z:n.z,t:n.s.h>.8?'Flatten':'Jump',c:n.s.h>.8?'#1c7a45':'#b81a28'}:null},
  danger(p){const n=this.next(p),f=this.fl.find(f=>hyp(f.x-p.x,f.z-p.z)<3.2);return Math.max(f?.9:0,n&&n.t<.8?1-n.t/.8:0)}});
 flopGame('coins',{k:2,R:16,wall:15.4,
- make(){this.round(15.6,1.35);this.c=[];this.sp=0;ringSpawn(10);this.swarm(geo.cyl,gold,160,()=>this.c.filter(c=>c.v<2).map(c=>c.m))},
- mkCoin(s,x,y,z){const m=new T.Object3D();m.position.set(x,y,z);m.scale.set(s,.14,s);m.rotation.x=Math.PI/2;return m},
- mkGift(x,y,z){const g=new T.Group(),K=new Kit(),k=pickOne(['red','green','stripe']);FGIFT[k]=FGIFT[k]||(K.keepG=true,PR.gift(K,1.25,1.1,1.25,k),K.build(g,false),g.children.map(m=>[m.geometry,m.material]));const o=new T.Group();for(const[a,b]of FGIFT[k])o.add(Object.assign(new T.Mesh(a,b),{castShadow:true}));beacon('#ffd23e',o,.26);o.position.set(x,y,z);arena.add(o);return o},
- goal(p){let b=null,m=-1e9;for(const c of this.c){const s=c.v*4-hyp(c.x-p.x,c.z-p.z)-Math.max(0,c.y-3)*.5;if(s>m){m=s;b=c}}return b?{x:b.x,z:b.z,t:b.v>1?'Present':'Coin',c:b.v>1?'#1c4a35':'#8a6414'}:null}});
-const FGIFT={};
+ make(){this.round(15.6,1.35);this.c=[];this.sp=0;ringSpawn(10);for(const k of storm().s)for(const[g,m]of stuffParts(k))this.swarm(g,m,160,()=>this.c.filter(c=>c.v<2&&c.k===k).map(c=>c.m))},
+ mkSmall(){return new T.Object3D()},
+ mkBig(m){beacon('#ffd23e',m,.26)},
+ goal(p){let b=null,m=-1e9;for(const c of this.c){const s=c.v*4-hyp(c.x-p.x,c.z-p.z)-Math.max(0,c.y-3)*.5;if(s>m){m=s;b=c}}return b?{x:b.x,z:b.z,t:b.v>1?storm().b1:storm().u1,c:b.v>1?'#1c4a35':'#8a6414'}:null}});
 flopGame('bomb',{k:1.95,R:14.4,wall:14.2,
  make(){this.round(14.4,1.35);this.bs=[];this.gap=1.2;ringSpawn(9.5);this.bc=[0,1].map(()=>{const b=beacon('#ff4a2a',arena,.42);b.visible=false;return b})},
  fx2(){this.bc.forEach((m,i)=>{const b=this.bs[i];m.visible=!!b;if(b){m.position.set(b.h.x,b.h.y+2.4,b.h.z);const k=1+.25*Math.sin(time*(b.t<2.5?26:9));m.scale.set(k,1,k)}})},
@@ -2004,7 +2004,7 @@ function* minigame(id){tune(id);
  say(TR?TEAMS[TR.w].n+' wins!':top.map(o=>o.p.name).join(' and ')+(top.length>1?' win!':' wins!'),2);for(let i=0;i<4;i++){confetti();yield .5}
  hudDirty=true;return R}
 function* resultCard(R,title,right,btn='Next'){let go=false,t=P.some(p=>p.human)?9:2.5;card(`<h2>${title}</h2><ul>${R.map(o=>`<li><span>${o.r+1}</span>${blob(o.p)}<span>${who(o.p)}${o.p.team!=null?` <small style="color:${TEAMS[o.p.team].c}">${TEAMS[o.p.team].n}</small>`:''}</span><span>${right(o)}</span></li>`).join('')}</ul><button class="go" id="nx">${btn}</button>`);$('#nx').onclick=()=>go=true;yield .5;yield dt=>{t-=dt;return go||anyJump()||t<0};uncard()}
-const pl=(n,w)=>n+' '+w+(n===1?'':'s');
+const pl=(n,w)=>n+' '+w+(n===1||w==='fish'?'':'s');
 const scoreText=(o,d)=>(d.elim&&P.length>2?o.p.gone?'Out in round '+o.p.el:o.r?'Final round':'Winner':d.rounds||d.kind==='score'?`${Math.floor(o.s)} ${d.rounds?'points':d.unit}`:o.r?'':'Winner')+(o.tr?', +1 trophy':'');
 
 /* what the trophies of this party opened up in the locker */
@@ -3107,7 +3107,7 @@ function cannonParts(lv){const C=CAN[lv-1],bot=C.y[C.y.length-1][2],W=(C.f[1]-C.
    The pick is made before anyone walks in (drawGame), so nothing the players do can change the odds. */
 const HX=11.4,HZ=4.7,EZ=-3.1,ER=2.15,STG={x:-7.1,z:-2.5,r:1.7,h:.42},DOOR={x:7.7,w:1.3},HENV={indoor:true,bg:'#120b0c',fog:'#1a1214',h:'#dccac4',g:'#8a5a40',hi:.74,s:'#ffdcae',si:.56,bulb:1};
 /* every world has one oversized piece lying about in the lobby. It ends up over the door when that world is next */
-const WPROP={pool:'plank',holi:'puck',ice:'cannon',soup:'ladle',moon:'rock'},GPROP={run:'snowball',climb:'star',beach:'beachball',snow:'snowballs',shove:'glove',tiles:'tile',sweep:'spinner',coins:'coin',bomb:'bomb',paint:'mop',quiz:'quiz',freeze:'lamp',king:'crown',heist:'sock',coal:'coal',floe:'ice',puck:'stick',foot:'football'};
+const WPROP={pool:'plank',holi:'puck',ice:'cannon',soup:'ladle',moon:'rock'},GPROP={run:'snowball',climb:'star',beach:'beachball',snow:'snowballs',shove:'glove',tiles:'tile',sweep:'spinner',coins:'umbrella',bomb:'bomb',paint:'mop',quiz:'quiz',freeze:'lamp',king:'crown',heist:'sock',coal:'coal',floe:'ice',puck:'stick',foot:'football'};
 const STEEL=[.66,.68,.72],RUST=[.62,.34,.2],TAPE=[.74,.75,.76],HRED=[.84,.13,.13],HTEAL=[.16,.46,.44],HYEL=[1,.72,.24];
 const orb=(K,k,r,t,o={})=>K.grid(k,rnn(o.n||18),rnn(9),(u,v)=>{const a=u*TAU,b=(v-.5)*Math.PI,x=Math.cos(a)*Math.cos(b),y=Math.sin(b),z=Math.sin(a)*Math.cos(b),q=r*(o.f?o.f(x,y,z):1);return[x*q*(o.sx||1),y*q*(o.sy||1),z*q*(o.sz||1)]},{wrap:true,t,uv:o.uv||(k==='paint'?(p,u,v)=>[.6+.3*Math.abs((u*6)%2-1),.08+.3*v]:(p,u,v)=>[u*2,v]),col:o.col});
 const PROPK={
@@ -3115,7 +3115,6 @@ const PROPK={
  puck(K){K.lathe('paint',[[0,0],[.92,0],[1,.06],[1,.5],[.92,.56],[0,.56]],{n:26,t:[.2,.2,.24]});K.lathe('paint',[[1.005,.2],[1.02,.22],[1.02,.34],[1.005,.36]],{n:26,t:HRED});for(const q of[0,Math.PI])K.at(0,.28,0,0,1,()=>K.lathe('paint',[[.55,.28],[.55,.31],[0,.315]],{n:22,t:[.86,.82,.72]}),q)},
  ladle(K){K.tube('paint',[[-.1,.1,0],[.35,.5,0],[.8,1.15,0],[1.15,1.75,0],[1.3,2.15,0],[1.2,2.4,0],[1,2.36,0]],.085,{n:8,t:STEEL});K.at(-.5,.1,0,0,1,()=>{K.lathe('paint',[[0,-.42],[.3,-.36],[.5,-.16],[.57,.08],[.62,.1],[.54,.1],[.46,-.1],[.26,-.28],[0,-.32]],{n:20,t:STEEL});K.lathe('paint',[[.5,-.02],[.3,0],[0,0]],{n:16,t:[.86,.3,.08]})})},
  rock(K){const C=[[.7,.5,.5,.42],[-.6,.2,.75,.34],[.1,.9,-.3,.4],[-.3,-.6,.7,.36],[.6,-.3,-.7,.4],[-.85,.4,-.35,.36]].map(c=>{const l=Math.hypot(c[0],c[1],c[2]);return[c[0]/l,c[1]/l,c[2]/l,c[3]]});orb(K,'stone',1,[1.15,1.16,1.2],{n:coarse?22:30,f:(x,y,z)=>{let q=.86+.22*lump(x*1.7+4,y*1.7,z*1.7);for(const c of C){const d=Math.hypot(x-c[0],y-c[1],z-c[2]);if(d<c[3]*1.25)q+=d<c[3]?-.1*(1-(d/c[3])**2):.03}return q}})},
- coin(K){K.at(0,0,0,0,1,()=>{K.lathe('paint',[[0,-.1],[.86,-.1],[.95,-.14],[1,-.06],[1,.06],[.95,.14],[.86,.1],[0,.1]],{n:28,t:HYEL})},Math.PI/2);for(const s of[1,-1])K.at(0,0,s*.1,0,1,()=>PR.star(K,.55,.07,'paint',[1.1,.86,.4]))},
  star(K){PR.star(K,1,.32);K.glow(0,0,.1,3.2,'#ffc050',.5)},
  tile(K){K.box('wood',1.7,.42,1.7,0,0,0,{t:WD.tan,c:.12});K.box('glow',1.76,.1,1.76,0,-.06,0,{t:[1,.3,.06]});for(const s of[-1,1])K.at(s*.32,.43,s*.16,0,1,()=>{K.heap(0,0,0,.2,.03,.34,{k:'paint',t:[.1,.08,.08],n:12});});K.glow(0,.1,0,3,'#ff5a1c',.45)},
  spinner(K){K.lathe('paint',[[.5,0],[.52,.1],[.4,.2],[.36,1.1],[.42,1.2],[0,1.3]],{n:18,t:[.16,.4,.24]});K.beam('rstripe',[-1.3,.5,0],[1.3,.5,0],.26,.26,{us:.5});K.beam('paint',[0,.95,-1.1],[0,.95,1.1],.22,.22,{t:[.25,.66,.34]})},
@@ -3135,6 +3134,18 @@ const PROPG={},artUp=()=>!!(window.MAPART&&MAPART.mesh&&MAPART.mesh.bcastle);
 function propG(k,size=1.5){let q=PROPG[k];if(!q){const g=new T.Group();if(k==='snowball')g.add(snowBall());else if(k==='beachball')g.add(beachBall());else if(k==='snowballs'){const K=new Kit(),f=(x,y,z)=>.92+.16*lump(x*2.6+5,y*2.6,z*2.6);K.keepG=true;for(const[x,y,z]of[[-.55,0,.3],[.55,0,.3],[0,0,-.6],[0,.85,0]])K.at(x,y,z,x,.6,()=>orb(K,'snow',1,[1.05,1.06,1.1],{f}));K.build(g,false)}else if(k==='cannon'){const[A,B]=cannonParts(1);A.keepG=B.keepG=true;A.build(g,false);B.build(g,false)}else{const K=liveKit();K.keepG=true;PROPK[k](K);K.build(g,false)}
   g.updateMatrixWorld(true);const b=new T.Box3().setFromObject(g),c=b.getCenter(new T.Vector3()),s=b.getSize(new T.Vector3()),m=Math.max(s.x,s.y,s.z)||1;g.traverse(o=>{if(o.geometry)o.geometry.keep=true;if(o.material)o.material.keep=true});g.position.set(-c.x,-c.y,-c.z);q=PROPG[k]={g,m,hy:s.y/2/m};if(!artUp())delete PROPG[k]}
  const w=new T.Group(),i=new T.Group();i.add(q.g.clone());i.scale.setScalar(size/q.m);w.add(i);w.userData.hy=q.hy*size;return w}
+/* ---- Stuff Storm: what rains on which map, out of props and paintings the game already has ---- */
+const STORM={ice:{u:'ornaments',u1:'Ornament',s:['orn0','orn1','orn2','orn3'],f:2.8,B:'Presents',b1:'Present',b:['gift','gift2']},pool:{u:'fish',u1:'Fish',s:['fish'],f:3.1,B:'Beach balls',b1:'Beach ball',b:['beachball']},soup:{u:'meatballs',u1:'Meatball',s:['meatball'],B:'Mugs',b1:'Mug',b:['mug']},moon:{u:'stars',u1:'Star',s:['stardrop'],B:'Moon rocks',b1:'Moon rock',b:['rock']}},storm=()=>STORM[cur]||STORM.ice;
+Object.assign(PROPK,{umbrella(K){const c=(k)=>(p,u)=>((u*8+.06)%8|0)%2?HRED.map(q=>q*k):[k,.92*k,.76*k],R=[[1.22,1.2],[1.13,1.48],[.93,1.72],[.62,1.9],[.3,1.99],[.02,2.02]];K.lathe('paint',R,{n:32,col:c(1)});K.lathe('paint',R.map(([r,y])=>[r*.98,y-.03]).reverse(),{n:32,col:c(.55)});K.tube('paint',[[0,2.15,0],[0,1,0],[0,-.2,0],[.06,-.42,0],[.24,-.5,0],[.4,-.4,0],[.42,-.24,0]],.055,{n:8,t:WD.dark})},
+ fish(K){if(!K.thing('fish',1,null,[1.25,1.25,1.25]))orb(K,'paint',1,[1,.6,.15],{sy:.5,sz:.4})},gift(K){PR.gift(K,1.25,1.1,1.25,'red')},gift2(K){PR.gift(K,1.25,1.1,1.25,'green')},
+ mug(K){if(!K.thing('mug',2,null,[1.15,1.12,1.1]))PR.mug(K)},stardrop(K){PR.star(K,1,.32,'paint',[1.25,.9,.28])}});
+/* a prop as plain shapes, one unit across and centred, so a whole storm of them shares the same few */
+const STUFF={};function stuffParts(k){if(STUFF[k])return STUFF[k];const out=[],keep=(g,m)=>{g.keep=true;m.keep=true;out.push([g,m])};
+ if(k.startsWith('orn')&&climbArt()){const g=ornGeo().clone();g.translate(0,-.18,0);g.scale(.62,.62,.62);keep(g,ornMats()[+k[3]])}
+ else if(k==='meatball'||k.startsWith('orn'))keep(new T.SphereGeometry(.5,coarse?14:20,coarse?9:13),new T.MeshStandardMaterial(k==='meatball'?{map:Object.assign(ballTex(),{keep:true}),roughness:.6}:{color:['#c8202f','#1f9a58','#ffc93c','#2377f2'][+k[3]],roughness:.35}));
+ else{const w=propG(k,1);w.updateMatrixWorld(true);w.traverse(o=>{if(o.isMesh)keep(o.geometry.clone().applyMatrix4(o.matrixWorld),o.material)})}
+ if(artUp())STUFF[k]=out;return out}
+const stuffMesh=k=>{const g=new T.Group();for(const[a,b]of stuffParts(k))g.add(Object.assign(new T.Mesh(a,b),{castShadow:true}));arena.add(g);return g};
 /* the trophies everybody wins are worn: a wobbly stack on the head */
 let troM=null;const TRH=.36;function trophies(){const on=mode==='house'||mode==='final'||mode==='game'&&G&&!G.run&&!G.big&&!G.tie;if(!on){if(troM)troM.visible=false;return}
  if(!troM){const K=liveKit();K.keepG=true;PROPK.trophy(K);const g=new T.Group();K.build(g,false);const L=g.children.map(m=>{const i=new T.InstancedMesh(m.geometry,m.material,64);i.frustumCulled=false;i.castShadow=true;scene.add(i);return i});troM={L,set visible(v){for(const m of L)m.visible=v}}}

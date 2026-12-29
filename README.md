@@ -12,6 +12,8 @@ A floppy party game for 1 to 8 players and bots, with five maps and eighteen min
 
 **Shove Off**: three lives a round. Tap Special to grab and drag somebody for 3 seconds, Shove to throw them. Shoves and grabs turn to whoever is close. Drops add a 5 second super grip, a big floppy punch, and a 10 second ball party that puts everybody on a ball (snowball or beach ball, to match the map). The code is the SHOVE OFF CHAOS block; a game opts in with `aid:true`.
 
+**Stuff Storm** (was Coin Rain): each map rains its own things. Ornaments and presents on North Pole, fish and beach balls on Splash Deck, meatballs and mugs in Hot Soup, stars and moon rocks at Moon Motel. Big things are worth 3. The list is `STORM` in index.html.
+
 **Snowball Run** (downhill race): beat everyone to the cabin before the giant snowball gets you. Cross the rope bridge or jump the chasm, skid round the ice bend, hop the logs and stumps, dodge the pines and barrels, and keep clear of the yeti.
 
 **Beach Ball Run** (downhill race): a closed-for-winter boardwalk with a giant patched beach ball behind you. Run through the sandcastle before the ball flattens it, launch off the surfboards, hop or slide under the barricades, cross the rope pier, keep your feet where the tide has washed over the boards, and get past the hermit crab before it grabs you.
