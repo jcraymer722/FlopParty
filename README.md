@@ -8,6 +8,8 @@ A floppy party game for 1 to 8 players and bots, with five maps and eighteen min
 
 **FlopMode** (test, North Pole and Splash Deck): in the lobby set Map to North Pole or Splash Deck and View to FlopMode. That map's arena games then play from behind your puppet on a map about twice as wide, with split screen for two or more players. Arena Mode is the usual shared screen.
 
+**Shove Off**: three lives a round. Tap Special to grab and drag somebody for 3 seconds, Shove to throw them. Shoves and grabs turn to whoever is close. Drops add a 5 second super grip, a big floppy punch, and a 10 second ball party that puts everybody on a ball (snowball or beach ball, to match the map). The code is the SHOVE OFF CHAOS block; a game opts in with `aid:true`.
+
 **Snowball Run** (downhill race): beat everyone to the cabin before the giant snowball gets you. Cross the rope bridge or jump the chasm, skid round the ice bend, hop the logs and stumps, dodge the pines and barrels, and keep clear of the yeti.
 
 **Beach Ball Run** (downhill race): a closed-for-winter boardwalk with a giant patched beach ball behind you. Run through the sandcastle before the ball flattens it, launch off the surfboards, hop or slide under the barricades, cross the rope pier, keep your feet where the tide has washed over the boards, and get past the hermit crab before it grabs you.
