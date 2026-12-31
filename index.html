@@ -182,30 +182,37 @@ button{background:var(--lift);border-radius:9px}select,.slot select,#only,#card 
 .uplate{display:grid;place-items:center;width:236px;height:62px;padding-top:7px;background:var(--u-plate) 50%/100% 100% no-repeat;color:#2a1a12;font:600 23px/1 var(--cap,Oswald);letter-spacing:.05em;text-transform:uppercase;text-shadow:0 1px 0 rgba(255,246,230,.45)}
 #fe .fset .fback{margin-top:26px;border:0;background:#1b2331;box-shadow:inset 0 0 0 1px #4a4a52,inset 0 0 0 3px #141a27,inset 0 0 0 4px rgba(214,170,110,.38);border-radius:8px;font:600 14px/1 var(--cap);letter-spacing:.06em;text-transform:uppercase;color:#efe6d2;padding:4px 13px;min-height:36px}
 #fe .frs{gap:6px;padding:4px}
-#fe .fr{position:relative;min-height:46px;padding:0 5px 0 14px;border-radius:10px;background:var(--u-felt) 50%/360px 60px;box-shadow:inset 0 0 0 1.5px #3b414e,0 2px 5px rgba(0,0,0,.55);color:#efe6d2}
-#fe .fr:has(b){padding:0 5px 0 14px}
-#fe .fr .fl{color:#aeb4bd;font-size:15px}
-#fe .fr.on{background:var(--u-felt) 50%/360px 60px;color:#fff;box-shadow:inset 0 0 0 2px #8fe6e6,0 0 12px 1px rgba(110,220,225,.6)}
-#fe .fr.on .fl{color:#e4f6f5}#fe .fr.on b{color:#a9f0ee}#fe .fr.on .fv small{color:#b9d6d6}
+#fe .fr{--lab:92px;position:relative;min-height:46px;padding:0 6px 0 14px;border-radius:10px;background:#1a2230;box-shadow:inset 0 0 0 1px #313b4b;color:#f2ecdf}
+#fe .fr:has(.uc){display:grid;grid-template-columns:var(--lab) minmax(0,1fr);padding:0 6px 0 14px}
+#fe .pane .fr{--lab:104px}
+#fe .fr .fl{color:#b3bcc8;font-size:15px;margin-right:8px}
+#fe .fr.on{background:#1d2a38;color:#fff;box-shadow:0 0 0 2px #ffc65a,0 0 16px 1px rgba(255,184,72,.42)}
+#fe .fr.on .fl{color:#fff}#fe .fr.on b{color:#ffc65a}#fe .fr.on .fv small{color:#c9d2dc}
 #fe .fr.lock .fv{color:#e8b04a}
-.uc{flex:1;display:flex;align-items:center;min-height:34px;margin:5px 0;border-radius:8px;background:rgba(74,86,104,.42);box-shadow:inset 0 0 0 1px rgba(160,176,196,.2)}
-#fe .uc .fv{padding:2px 0;text-align:center;font-size:15px;line-height:1.12}
-#fe .uc b{width:34px;font-size:16px}
-.ut{flex:none;margin:0 10px 0 auto;width:54px;height:28px;border-radius:14px;background:#1a212d;box-shadow:inset 0 0 0 2px #465060;transition:background .15s}
-.ut i,.us i{display:block;width:26px;height:26px;margin:1px;background:var(--u-knob) 50%/29px no-repeat;border-radius:50%;transition:transform .15s}
-.ut.on{background:#69b7bd}.ut.on i{transform:translateX(26px)}
-#fe .uv{flex:none;font-weight:600;font-size:15px;text-align:right;min-width:3.6em;padding:0 8px 0 4px}
-.us{flex:1;position:relative;align-self:stretch;margin:0 16px 0 14px;touch-action:manipulation}
-.us::before,.us::after{content:"";position:absolute;left:0;right:0;top:50%;height:7px;margin-top:-3.5px;border-radius:4px;background:#465060}
-.us::after{right:auto;width:var(--p);background:#7cc9ce}
-.us i{position:absolute;z-index:1;left:var(--p);top:50%;margin:-13px}
+/* every control sits in the same box, so left and right edges line up from row to row */
+.uc{display:flex;align-items:center;height:34px;border-radius:7px;background:#0f1622;box-shadow:inset 0 0 0 1px #2a3444}
+#fe .uc .fv{padding:0;text-align:center;font-size:15px;line-height:1.1}
+#fe .uc b{width:36px;font-size:0;line-height:0;display:flex;align-items:center;justify-content:center}
+.uc b::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 0 2.5px 2.5px;border-radius:1px;transform:translateX(2px) rotate(45deg)}
+.uc b:last-child::before{transform:translateX(-2px) rotate(225deg)}
+.ut{flex:none;width:46px;height:24px;border-radius:12px;background:#3a4558;transition:background .15s}
+.ut i{display:block;width:18px;height:18px;margin:3px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.45);transition:transform .15s}
+.ut.on{background:#4fb3b8}.ut.on i{transform:translateX(22px)}
+.uc .ut{margin:0 8px 0 0}#fe .uc.tg .fv{text-align:left;padding-left:14px}
+#fe .uv{flex:none;width:72px;font-weight:600;font-size:15px;text-align:center}
+/* slider: a thin track, a dot for each stop, a plain round handle */
+.us{flex:1;position:relative;align-self:stretch;margin:0 4px 0 20px;touch-action:pan-y;cursor:pointer}
+.us::before{content:"";position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:linear-gradient(90deg,#4fb3b8 var(--p),#3a4558 var(--p))}
+.us s{position:absolute;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#3a4558}.us s.f{background:#4fb3b8}
+.us i{position:absolute;left:var(--p);top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.55)}
+.fr.on .us i{box-shadow:0 0 0 3px #ffc65a}
 #fe .fset .fnote{min-height:0;margin-left:-28px!important;margin-right:-28px!important;margin-bottom:-24px!important;border:solid transparent;border-width:9px 14px;border-image:var(--u-bar) 20 fill/14px stretch;padding:3px 4px;min-height:58px;display:flex;align-items:center;font-size:14px;line-height:1.3;color:#f6efe0;text-shadow:0 1px 2px #0b0f18}
 #fe .fr.go2{justify-content:center;border:solid transparent;border-width:0;padding:0;background:var(--u-row) 50%/100% 100%;box-shadow:none;border-radius:12px;min-height:50px}#fe .fr.go2 .fl{color:#efe6d2;padding:0;margin:0;font-size:20px}
 #fe .fr.go2.on{background:var(--u-rowon) 50%/100% 100%;box-shadow:0 0 14px 2px rgba(255,184,72,.55)}#fe .fr.go2.on .fl{color:#fff}
 #fe .fui{background:#0d111e}#fe .fbar{background:var(--u-felt) 50%/360px 60px;box-shadow:inset 0 2px 0 rgba(214,170,110,.3)}
 #fe .ftag button{border-radius:9px;background:var(--u-row) 50%/100% 100%;box-shadow:none;min-height:44px;color:#efe6d2}
 #fe .ftag .rd,#fe .ftag.rdy .rd{background:var(--u-rowon) 50%/100% 100%;box-shadow:0 0 12px 1px rgba(255,184,72,.5)}
-#fe.small .pane .frs{gap:4px}#fe.small .pane .fr{min-height:39px}#fe.small .pane .uc{margin:3px 0;min-height:33px}#fe.small .pane .uc .fv{line-height:1.05}#fe.small .pane .uc .fv small{font-size:12px}#fe.small .pane .ut{height:28px}#fe.small .pane .fr.go2{min-height:42px}
+#fe.small .pane .frs{gap:4px}#fe.small .pane .fr{min-height:39px}#fe.small .pane .uc{height:31px}#fe.small .pane .uc .fv{line-height:1.05}#fe.small .pane .uc .fv small{font-size:12px}#fe.small .pane .fr.go2{min-height:42px}
 /* two columns on a short, wide screen */
 #fe .duo .fset{--fw:34px;left:8px;top:8px;width:calc(var(--pw) - 12px);max-height:calc(100% - 16px);gap:6px}
 #fe .duo .fset>*{margin-left:-20px!important;margin-right:-20px!important}
@@ -213,9 +220,9 @@ button{background:var(--lift);border-radius:9px}select,.slot select,#only,#card 
 .duo .uplate{width:186px;height:48px;font-size:18px}
 #fe .duo .fset .fback{margin-top:16px;min-height:30px;font-size:13px}
 #fe .duo .frs{grid-template-rows:repeat(var(--n),auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px 8px;padding:3px}
-#fe .duo .fr{min-height:clamp(38px,10.4vh,56px);padding:0 3px 0 9px}#fe .duo .fr .fl{font-size:13px;margin-right:6px}
-.duo .uc{align-self:stretch;margin:4px 0;min-height:30px}#fe .duo .uc .fv{font-size:13px;line-height:1.05}#fe .duo .uc b{width:26px;font-size:14px}
-#fe .duo .uv{font-size:13px;padding-right:4px}
+#fe .duo .fr{min-height:clamp(38px,10.4vh,56px);--lab:72px;padding:0 4px 0 10px}#fe .duo .fr .fl{font-size:13px;margin-right:4px}
+.duo .uc{height:calc(100% - 8px)}#fe .duo .uc .fv{font-size:13px;line-height:1.05}#fe .duo .uc b{width:22px}.duo .us{margin-left:14px}#fe .duo .uc.tg .fv{padding-left:10px}
+#fe .duo .uv{width:58px;font-size:13px}
 #fe .duo .fset .fnote{min-height:40px;margin-left:-22px!important;margin-right:-22px!important;margin-bottom:-20px!important;border-width:4px 10px;font-size:12.5px;line-height:1.22;padding:2px}
 /* upright phone: the board sits at the bottom */
 #fe .dock .fset{--fw:36px;left:4px;right:4px;top:auto;bottom:2px;width:auto;max-height:60%;gap:6px}
@@ -2310,7 +2317,7 @@ const duoAt=(w,h)=>w>=560&&h<600,boardW=(w,h)=>w<560?0:duoAt(w,h)?Math.round(w*(
 const FBAR=46,esc2=s=>String(s).replace(/</g,'&lt;'),box2=v=>`left:${v.x}px;top:${v.y}px;width:${v.w}px;height:${v.h}px`;
 const slideAt=r=>r.k==='seats'?r.o.indexOf(cfg.slots.filter(d=>d!=='off').length):r.o.indexOf(cfg[r.k]);
 function rowHTML(r,on,id,i){const tog=r.k==='mute'||r.k==='easy',sl=r.o&&['seats','skill','len'].includes(r.k),ar=(r.ar||r.o)&&!tog&&!sl,val=r.v!==undefined?`<span class="fv">${r.sw?`<i style="background:${r.sw}"></i>`:''}${esc2(r.v)}${r.s&&!tog?`<small>${r.s}</small>`:''}</span>`:'';
- return`<div class="fr ${on?'on':''} ${r.go?'go2':''} ${r.lock?'lock':''} ${r.hot?'hot':''}" data-f="row|${id}|${i}"><span class="fl">${r.l}</span>${tog?`<span class="ut ${r.v==='On'?'on':''}"><i></i></span>`:sl?`<span class="us" data-f="sld|${id}|${i}" style="--p:${Math.max(0,slideAt(r))/Math.max(1,r.o.length-1)*100}%"><i></i></span><span class="uv">${esc2(r.k==='seats'?r.o[slideAt(r)]:r.k==='len'?cfg.len:r.v)}</span>`:ar?`<span class="uc"><b data-f="dec|${id}|${i}">◂</b>${val}<b data-f="inc|${id}|${i}">▸</b></span>`:val}</div>`}
+ return`<div class="fr ${on?'on':''} ${r.go?'go2':''} ${r.lock?'lock':''} ${r.hot?'hot':''}" data-f="row|${id}|${i}"><span class="fl">${r.l}</span>${tog?`<span class="uc tg"><span class="fv">${r.v}</span><span class="ut ${r.v==='On'?'on':''}"><i></i></span></span>`:sl?`<span class="uc"><span class="us" data-f="sld|${id}|${i}" style="--p:${Math.max(0,slideAt(r))/Math.max(1,r.o.length-1)*100}%">${r.o.map((_,k)=>`<s class="${k<=slideAt(r)?'f':''}" style="left:${k/Math.max(1,r.o.length-1)*100}%"></s>`).join('')}<i></i></span><span class="uv">${esc2(r.k==='seats'?r.o[slideAt(r)]:r.k==='len'?cfg.len:r.v)}</span></span>`:ar?`<span class="uc"><b data-f="dec|${id}|${i}">◂</b>${val}<b data-f="inc|${id}|${i}">▸</b></span>`:val}</div>`}
 function feDraw(){FE.dirty=false;feViews();const e=$('#fe'),pads=padList(),H0=humans();let h='';e.className=FE.scr+(FE.small?' small':'')+(W<H?' tall':'');
  if(FE.scr==='home')h=`<div class="fhome" data-f="home"><h1>${window.ART?`<img class="flogo" src="${ART.logo}" alt="Flop Party">`:"Flop<br>Party"}</h1><p class="fseason">Season ${SEASON.n}: ${SEASON.name}</p><p class="fpress">${pads.length?'Press any button':isTouch?'Tap to play':'Press any key'}</p><p class="fsub">${pads.length?pl(pads.length,'controller')+' connected':isTouch?'Got a controller? Connect it and press a button.':'Keyboard or controller. Up to six people, bots fill the rest.'}</p></div>`;
  else{for(const v of FE.views)if(v.d){const d=v.d,q=FE.pn[d],R=paneRows(d,q),n=FE.order.indexOf(d)+1,ci=ciOf(d);q.i=clamp(q.i,0,R.length-1);
@@ -2327,6 +2334,10 @@ $('#fe').addEventListener('click',e=>{const t=e.target.closest('[data-f]');if(!t
  if(f==='locker'){if(FE.pn[d]&&!FE.pn[d].open)feInput(d,'x');return}if(f==='ready'){feReady(d);return}
  if(d==='set'){FE.row=+i;const r=setupRows()[+i];if(f==='sld'&&e.detail){const q=t.getBoundingClientRect(),k=clamp(Math.round((e.clientX-q.left)/q.width*(r.o.length-1)),0,r.o.length-1)-slideAt(r);if(k)setupSet(r,k)}else setupSet(r,f==='dec'?-1:1);FE.dirty=true;return}
  const q=FE.pn[d];if(!q)return;if(q.ready){feReady(d,false);return}if(q.tr&&q.i!==+i){q.tr=null;redress(d)}q.i=+i;const r=paneRows(d,q)[+i];if(!r)return;if(f==='dec'||f==='inc')paneSet(d,q,r,f==='inc'?1:-1);else paneDo(d,q,r);FE.dirty=true});
+/* sliders can be dragged as well as tapped; the board redraws under the finger, so the drag is kept here */
+let slD=null;$('#fe').addEventListener('pointerdown',e=>{const t=e.target.closest('.us');slD=t?{i:+t.dataset.f.split('|')[2],q:t.getBoundingClientRect(),x:e.clientX,id:e.pointerId,on:false}:null});
+addEventListener('pointermove',e=>{const D=slD;if(!D||e.pointerId!==D.id||!D.on&&Math.abs(e.clientX-D.x)<6)return;const r=setupRows()[D.i];if(!r||!r.o||FE.scr!=='lobby'){slD=null;return}D.on=true;const k=clamp(Math.round((e.clientX-D.q.left)/D.q.width*(r.o.length-1)),0,r.o.length-1)-slideAt(r);FE.row=D.i;if(k)setupSet(r,k)});
+for(const n of['pointerup','pointercancel'])addEventListener(n,()=>slD=null);
 /* Browsers disagree about what kind of pointer made a click, so go by the finger that came before it. */
 const fingerish=matchMedia('(pointer:coarse)').matches;let lastPt='';const byTouch=()=>isTouch&&(fingerish||lastPt==='touch');
 addEventListener('touchstart',()=>{lastPt='touch';if(mode==='menu'||!byTouch()||cfg.slots.includes('touch'))return;
