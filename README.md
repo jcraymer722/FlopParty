@@ -8,7 +8,7 @@ A floppy party game for 1 to 8 players and bots, with five maps and twenty-one m
 
 **Maps keep their own games:** eight arena games play on North Pole, Splash Deck, Hot Soup and Moon Motel in that map's look. North Pole adds Snowball Fight, Snowball Run and Tree Climb. Home for the Holidays has only the big maps: the living room, rink and backyard games. Splash Deck adds Beach Ball Run and Lighthouse Climb. Hot Soup adds Meatball Run and Pepper Mill Climb. Moon Motel has arenas only until its races are built. The list is `HOME` in index.html.
 
-**FlopMode** (test, North Pole and Splash Deck): in the lobby set Map to North Pole or Splash Deck and View to FlopMode. That map's arena games then play from behind your puppet on a map about twice as wide, with split screen for two or more players. Arena Mode is the usual shared screen.
+**FlopMode** (test, North Pole, Splash Deck and Hot Soup): in the lobby set Map to one of those and View to FlopMode. That map's arena games then play from behind your puppet on a map about twice as wide, with split screen for two or more players. Arena Mode is the usual shared screen.
 
 **Shove Off**: three lives a round. Tap Special to grab and drag somebody for 3 seconds, Shove to throw them. Shoves and grabs turn to whoever is close. Drops add a 5 second super grip, a big floppy punch, and a 10 second ball party that puts everybody on a ball (snowball or beach ball, to match the map). The code is the SHOVE OFF CHAOS block; a game opts in with `aid:true`.
 
