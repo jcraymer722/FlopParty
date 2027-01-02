@@ -1514,9 +1514,9 @@ sweep:{name:'Skip the Spinner',how:'Jump the low red bar. Flatten under the high
  bot(p,dt){const a=p.ai,K=this.k||1,r=hyp(p.x,p.z);if(!a.r||(a.rt-=dt)<0){a.r=(Math.random()<.14?7.3:rnd(3,5.4))*K;a.rt=rnd(4,8)}const f=this.fl.find(f=>f.t<.9&&hyp(f.x-p.x,f.z-p.z)<(K>1?3.2:2));const q=near(p,alive());if(f){const d=hyp(p.x-f.x,p.z-f.z)||1;p.in.x=(p.x-f.x)/d;p.in.z=(p.z-f.z)/d;if(r>6.4*K){p.in.x=-p.x/r;p.in.z=-p.z/r}}else if(Math.abs(r-a.r)>.7)steer(p,p.x/r*a.r,p.z/r*a.r,.3);else{p.in.x=p.in.z=0;if(q&&hyp(q.x-p.x,q.z-p.z)<1.5&&this.t>4)botShove(p,q,dt,1)}
   a.dk=(a.dk||0)-dt;if(a.dk>0)p.in.kh=true;if(r>6.6*K)return;this.b.forEach((s,i)=>{if(!s.on||Math.abs(s.w)<.3)return;const d=((Math.atan2(p.z,p.x)-s.a)*Math.sign(s.w)%Math.PI+Math.PI)%Math.PI,t=d/Math.abs(s.w),k='d'+i;if(t>.4)a[k]=null;else if(t<.26&&a[k]==null){a[k]=Math.random()>(.13-.11*cfg.skill)+Math.max(0,Math.abs(s.w)-1.9)*(.17-.12*cfg.skill);if(a[k])s.hi?a.dk=.42:p.in.j=true}})}},
 /* what falls on each map. u: what people are counting, s: the small ones (1 point), B and b: the big ones (3 points), f: size */
-coins:{name:'Stuff Storm',get how(){const S=storm();return`Fewer ${S.u}, more fighting. Three rounds, and whoever has the least goes home. <b>Special</b> grabs somebody and shakes their ${S.u} loose into your pile, <b>Shove</b> knocks a pile all over the floor. ${S.B} are worth 3. Hit whoever wears the crown, they drop the most. Crack the jackpot by standing next to it alone.`},
+coins:{name:'Stuff Storm',get how(){const S=storm();return`Three rounds. Fewest ${S.u} goes home. <b>Special</b> grabs a rival and shakes ${S.u} into your pile, <b>Shove</b> knocks their pile all over the floor. The crown drops the most. Stand by the jackpot alone to crack it open.`},
  move:'drag',aid:true,push:8.6,kind:'score',get unit(){return storm().u},time:40,rounds:3,elim:true,notes:['More weapons','Winner takes it all. Two jackpots'],view:[8.8,8.3],set:{R:8,k:'a'},wall:7.6,
- chip(p){return p.gone?'Out':p.fl>0?pl(p.fl,'flame'):p.fp>0?'Big punch':p.ammo>0?pl(p.ammo,'bomb'):`${p.score} ${storm().u}`},
+ chip(p){return p.gone?'Out':p.fl>0?pl(p.fl,'flame'):p.fp>0?'Big punch':p.ammo>0?pl(p.ammo,'bomb'):`${p.score} ${p.score===1?storm().u1.toLowerCase():storm().u}`},
  throwIt(p){p.ammo--;p.cd=.5;p.toss=.22;hudDirty=true;hurl(p,'boom');did(p,'cotton bomb')},
  /* a fat pile is heavy, so the leader can be caught */
  spd(p){return(this.sp0||6.3)*(p.human?1:.84+.08*cfg.skill)*(1-Math.min(p.score,25)*.008)},
@@ -1560,7 +1560,7 @@ coins:{name:'Stuff Storm',get how(){const S=storm();return`Fewer ${S.u}, more fi
   else if(a.c&&(a.c===this.jk||this.c.includes(a.c))){const j=a.c===this.jk;steer(p,a.c.x+(j?0:Math.sin(time*2+p.i)*(1-S)),a.c.z+(j?0:Math.cos(time*2+p.i)*(1-S)),j?1.9:.12)}
   else{steer(p,a.w[0],a.w[1],1);p.in.x*=.7;p.in.z*=.7}
   const n=near(p,alive());if(n!==q&&n&&n.score>0)botShove(p,n,dt,1.4);if(Math.random()<dt*.15)p.in.j=true}},
-bomb:{name:'Blown to Fluff',how:'Touch somebody to hand them the bomb before it blows. Every blast takes a bite out of the floor. No bomb? <b>Special</b> grabs a rival and <b>Shove</b> throws them, so hold them still for the bomb and earn a shield. Got it? <b>Special</b> whips it across with a long arm. Run out of lives and you are gone. In the final the fence comes down.',
+bomb:{name:'Blown to Fluff',how:'Touch somebody to pass the bomb. Every blast shrinks the floor. No bomb? <b>Special</b> grabs, <b>Shove</b> throws. Hold a rival for the bomb to earn a shield. Got the bomb? <b>Special</b> is a long arm. The final has no fence.',
  move:'drag',aid:true,push:7.6,kind:'last',time:150,lives:2,rounds:3,elim:true,notes:['Shorter fuses, faster shrinking','No fence! Falling off counts too'],chip(p){return p.gone?'Out':p.carry?'Has the bomb':p.out?'Fluff':p.fl>0?pl(p.fl,'flame'):p.lives>1?p.lives+' lives':'1 life'},view:[8.6,8],set:{R:8.1,k:'b',z:1},
  build(){this.kit(7.6);this.set={...this.set,z:1};this.plat=disc(1,arena);if(this.rd<3)this.rail();this.fit();ringSpawn(5)},
  ground(x,z){return hyp(x,z)<this.R+.15?0:-99},home(){const a=rnd(TAU),q=this.R*.4;return[Math.cos(a)*q,Math.sin(a)*q]},
