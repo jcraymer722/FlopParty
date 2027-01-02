@@ -636,7 +636,7 @@ let STRV=null;function strands(){if(STRV)return STRV;const N=256,c=document.crea
 const TRI='vec3 clo(vec3 p,vec3 n,float s){vec3 w=n*n;w*=w;w/=w.x+w.y+w.z+1e-4;return texture2D(tD,p.zy*s,.45).rgb*w.x+texture2D(tD,p.xy*s,.45).rgb*w.z+texture2D(tD,p.xz*s,.45).rgb*w.y;}\n';
 /* dirt: w is how worn (0 fresh, 1 wrecked), b pushes it toward feet, hands and seat */
 /* burnt: z runs from 1 (just hit by the flamethrower) to 0. Black cloth with glowing edges that clears up in patches */
-const CHAR=`vec3 charr(vec3 c,vec3 lw,float dd,float z){float n=lw.b*.55+lw.g*.45+(.5-dd)*.14,t=mix(1.02,.40,smoothstep(0.,.45,z)),m=smoothstep(t-.05,t+.07,n),e=smoothstep(t-.11,t,n)*(1.-smoothstep(t,t+.12,n))*smoothstep(.45,.95,z);
+const CHAR=`vec3 charr(vec3 c,vec3 lw,float dd,float z){float n=lw.b*.55+lw.g*.45+(.5-dd)*.14,t=mix(1.02,.40,smoothstep(0.,.45,z)),m=smoothstep(t-.05,t+.07,n),e=smoothstep(t-.06,t,n)*(1.-smoothstep(t,t+.06,n))*smoothstep(.62,.98,z);
   c=mix(c,c*vec3(.42,.30,.22),smoothstep(t-.22,t,n)*.85);c=mix(c,vec3(.022,.018,.017)*(.5+1.3*dd)+c*.10,m*.90);return c+vec3(2.6,.62,.06)*e*(.35+.9*dd);}
 `;
 const GRUB=CHAR+`vec3 grub(vec3 c,vec3 lw,float dd,float w,float b){float n=lw.b*.6+lw.g*.4+b*(.16+.16*w)+(.5-dd)*.10,d=smoothstep(.60-.13*w,.84-.13*w,n),h=smoothstep(.72-.10*w,.90-.08*w,n);
@@ -1103,8 +1103,8 @@ function fxBuild(){const g=new T.InstancedBufferGeometry();g.setAttribute('posit
  fxM=new T.Mesh(g,m);fxM.frustumCulled=false;fxM.renderOrder=7;fxM.visible=false;scene.add(fxM)}
 function fxStep(dt){for(const q of fx)if(q.l>0){q.l-=dt;q.vy-=q.g*dt;const k=Math.max(0,1-q.d*dt);q.vx*=k;q.vz*=k;q.vy*=k;q.x+=q.vx*dt;q.y+=q.vy*dt;q.z+=q.vz*dt;
   if(q.k===2){if(q.f<-1e8)q.f=G&&G.ground?G.ground(q.x,q.z,q.y+.3):0;if(q.vy<0&&q.f>-50&&q.y<q.f+q.s1*.45){q.y=q.f+q.s1*.45;q.vx*=.9;q.vz*=.9;q.vy=0}}}}
-function fxDraw(){let n=0;if(!fxM&&fx.some(q=>q.l>0))fxBuild();if(!fxM)return;/* solid stuff first, light on top */for(const pass of[0,1])for(const q of fx){if(q.l<=0||(q.k===2||q.k===1)!==(pass===0))continue;const t=1-q.l/q.L,o=n*4,i=n*3,P4=fxA.p.array,C4=fxA.c.array,K=fxA.k.array;P4[o]=q.x;P4[o+1]=q.y;P4[o+2]=q.z;P4[o+3]=lerp(q.s0,q.s1,q.k===2?Math.min(1,t*9):Math.sqrt(t));C4[o]=q.r;C4[o+1]=q.gg;C4[o+2]=q.b;C4[o+3]=q.a*(q.k===0?1:q.k===1?Math.min(1,t*6)*(1-t):q.k===2?Math.min(1,(1-t)*4):1-t);K[i]=q.k;K[i+1]=t;K[i+2]=q.sd;n++}
- fxM.visible=n>0;fxM.geometry.instanceCount=n;if(n)for(const k in fxA){fxA[k].updateRange.count=n*fxA[k].itemSize;fxA[k].needsUpdate=true}}
+let fxW=4;function fxDraw(){let n=0;if(!fxM)fxBuild();/* drawn empty a few times at the start, so the first flame does not stutter *//* solid stuff first, light on top */for(const pass of[0,1])for(const q of fx){if(q.l<=0||(q.k===2||q.k===1)!==(pass===0))continue;const t=1-q.l/q.L,o=n*4,i=n*3,P4=fxA.p.array,C4=fxA.c.array,K=fxA.k.array;P4[o]=q.x;P4[o+1]=q.y;P4[o+2]=q.z;P4[o+3]=lerp(q.s0,q.s1,q.k===2?Math.min(1,t*9):Math.sqrt(t));C4[o]=q.r;C4[o+1]=q.gg;C4[o+2]=q.b;C4[o+3]=q.a*(q.k===0?1:q.k===1?Math.min(1,t*6)*(1-t):q.k===2?Math.min(1,(1-t)*4):1-t);K[i]=q.k;K[i+1]=t;K[i+2]=q.sd;n++}
+ fxM.visible=n>0||fxW-->0;fxM.geometry.instanceCount=n;if(n)for(const k in fxA){fxA[k].updateRange.count=n*fxA[k].itemSize;fxA[k].needsUpdate=true}}
 /* stuffing everywhere: big puffs that hang in the air, and a few scraps of the puppet's own cloth */
 function cotton(x,y,z,col,n=26,size=1){if(coarse)n=Math.ceil(n*.65);for(let i=0;i<n;i++){const a=rnd(TAU),e=rnd(-.15,1),v=rnd(3.5,11)*size**.5,c=Math.sqrt(1-e*e*.8);puffFx(2,x+Math.cos(a)*.2,y+rnd(-.2,.3),z+Math.sin(a)*.2,Math.cos(a)*c*v,e*v*.95+1.5,Math.sin(a)*c*v,rnd(1.5,2.9),.12*size,rnd(.24,.56)*size,pickOne(['#ffffff','#fbf6ea','#f3ecdc']),1,2.6,3.1)}
  if(col)burst(x,y,z,9,[col],6,8,.75)}
