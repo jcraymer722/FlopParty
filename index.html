@@ -32,7 +32,7 @@ button{cursor:pointer;border:0;border-radius:14px;background:#fff;min-height:44p
 #fe .pane header b,#fe .pane .big,#fe .fcd{font-family:var(--cap);font-weight:600}
 body:not(.playing) #xl{display:none}
 #xl i{width:10px;height:19px;border-radius:46% 46% 50% 50%/32% 32% 68% 68%;border-top:5px solid #12301f;background:radial-gradient(circle at 42% 52%,#fff 0 14%,transparent 46%),var(--c);box-shadow:0 0 10px 2px var(--c)}
-@media(max-height:500px){#fe:not(.tall)~#off{left:auto;right:16px;bottom:14px;max-width:44%;padding:0;text-align:right}}
+@media(max-height:599px){#fe:not(.tall)~#off{left:auto;right:16px;bottom:14px;max-width:44%;padding:0;text-align:right}}
 @media(orientation:landscape) and (max-height:500px){body #touch{--b:84px}body #touch b{font-size:14px;padding:0 6px}#full{display:none!important}body .touch #chips,body.touch #chips{right:200px}.touch #views .vw b{margin-top:10px}}
 @media(orientation:portrait) and (max-width:600px){#off::before{content:"Turn your phone sideways for the best view.";display:block;font-weight:600;color:#fff}}
 @media(max-height:500px){body.touch #card{padding:8px}body.touch #card>div{width:min(620px,100%);padding:14px 20px}body.touch #card>div::before{height:8px;margin:-14px -20px 10px}body.touch #card h2{font-size:26px;margin-bottom:4px}body.touch #card p{font-size:14.5px;line-height:1.38;margin-bottom:8px}body.touch #card .mv{font-size:14px;padding:6px 10px;margin-bottom:8px}body.touch #card .keys{display:none}body.touch #card .row:has(#rs){grid-template-columns:1fr 1fr}}
@@ -178,16 +178,16 @@ button{background:var(--lift);border-radius:9px}select,.slot select,#only,#card 
    Mixed with RayRay's earlier settings and pause paintings: the stitched, patched boards, the leather name plate, the snow
    and the pause sign hold ice bars, snowball handles and the cracked READY button. The chosen bar has a gold edge ---- */
 :root{--icebg:radial-gradient(120% 60% at 50% 0,#0d2740,transparent 70%),linear-gradient(#071626,#030c17);--edge:#6cc4ee;--shade:linear-gradient(90deg,transparent 2%,rgba(5,24,42,.72) 7%,rgba(5,24,42,.5) 26%,transparent 42%);--ut:600 20px/1 Oswald,"Arial Narrow",Impact,sans-serif}
-.upan,#card>div,#fe .fset,#fe .desk .fui{border:solid transparent;border-width:var(--fw,40px);border-image:var(--u-panel) 120 fill/var(--fw,40px) round;background:none!important;border-radius:0!important;box-shadow:none!important;filter:drop-shadow(0 12px 22px rgba(0,0,0,.6))}
+.upan,#card>div,#fe .fset,#fe .fui{border:solid transparent;border-width:var(--fw,40px);border-image:var(--u-panel) 120 fill/var(--fw,40px) round;background:none!important;border-radius:0!important;box-shadow:none!important;filter:drop-shadow(0 12px 22px rgba(0,0,0,.6))}
 #card>div::before{content:none!important}
 .uplate{display:grid;place-items:center;width:236px;height:62px;padding-top:7px;background:var(--u-plate) 50%/100% 100% no-repeat;color:#2a1a12;font:600 23px/1 var(--cap,Oswald);letter-spacing:.05em;text-transform:uppercase;text-shadow:0 1px 0 rgba(255,246,230,.45)}
-#fe .fset,#fe .side.desk .fui{--fw:46px;left:12px;top:12px;width:calc(var(--pw) - 18px);max-height:calc(100% - 24px);padding:0;gap:10px;overflow:visible;color:#e6f2fb}
-#fe .fset>*,#fe .side.desk .fui>*{margin-left:-24px!important;margin-right:-24px!important}
+#fe .fset,#fe .side .fui{--fw:46px;left:12px;top:12px;width:calc(var(--pw) - 18px);max-height:calc(100% - 24px);padding:0;gap:10px;overflow:visible;color:#e6f2fb}
+#fe .fset>*,#fe .side .fui>*{margin-left:-24px!important;margin-right:-24px!important}
 /* snow lying on the board, like on the pause board */
-#fe .fset::before,#fe .side.desk .fui::before,.pzp::before,#fe .fset::after,#fe .side.desk .fui::after,.pzp::after{content:"";position:absolute;pointer-events:none;background:var(--u-snow) 0 0/100% 100% no-repeat;width:42%;height:24px;right:-34px;top:-55px;margin:0!important}
-#fe .fset::after,#fe .side.desk .fui::after,.pzp::after{background-image:var(--u-snow2);width:84px;height:30px;left:-40px;right:auto;top:auto;bottom:-46px}
-#fe .fset h2,#fe .side.desk .fui h2{align-items:center;margin-top:-50px!important;margin-left:-42px!important;margin-bottom:-2px!important}
-#fe .fset .fback{margin-top:26px;border:0;background:var(--u-row) 50%/100% 100%;font:600 15px/1 var(--cap);letter-spacing:.06em;text-transform:uppercase;color:#e6f2fb;padding:4px 16px;min-height:38px}
+#fe .fset::before,#fe .side .fui::before,.pzp::before,#fe .fset::after,#fe .side .fui::after,.pzp::after{content:"";position:absolute;pointer-events:none;background:var(--u-snow) 0 0/100% 100% no-repeat;width:42%;height:24px;right:-34px;top:-55px;margin:0!important}
+#fe .fset::after,#fe .side .fui::after,.pzp::after{background-image:var(--u-snow2);width:84px;height:30px;left:-40px;right:auto;top:auto;bottom:-46px}
+#fe .fset h2,#fe .side .fui h2{align-items:center;margin-top:-50px!important;margin-left:-42px!important;margin-bottom:-2px!important}
+#fe .fset .fback,#fe .fui .fback{margin-top:26px;border:0;background:var(--u-row) 50%/100% 100%;font:600 15px/1 var(--cap);letter-spacing:.06em;text-transform:uppercase;color:#e6f2fb;padding:4px 16px;min-height:38px}
 #fe .frs{gap:6px;padding:4px}
 #fe .fr{--lab:92px;position:relative;min-height:var(--rh,46px);padding:0 10px 0 16px;border-radius:9px;background:var(--shade),var(--u-row) 50%/100% 100%;box-shadow:none;color:#f2f8fd;text-shadow:0 1px 2px #04101c,0 0 5px #04101c}
 #fe .fr:has(.uc){display:grid;grid-template-columns:var(--lab) minmax(0,1fr);padding:0 10px 0 16px}
@@ -220,17 +220,15 @@ button{background:var(--lift);border-radius:9px}select,.slot select,#only,#card 
 #fe .fr.go2{justify-content:center;padding:0;background:var(--u-ready) 50%/100% 100%;min-height:max(50px,calc(var(--rh,46px)*1.12));margin-top:6px}
 #fe .fr.go2 .fl{color:#eef7fd;padding:0;margin:0;font:600 23px/1 var(--cap);letter-spacing:.08em;text-transform:uppercase;text-shadow:0 2px 0 #071626,0 0 12px rgba(140,215,255,.45)}
 #fe .fr.go2.on{background:var(--u-ready) 50%/100% 100%}#fe .fr.go2.on,#fe .ftag .rd,#card .go,#rdy.tap{box-shadow:0 0 0 2px #ffc65a,0 0 18px 2px rgba(255,178,60,.5)}#fe .fr.go2.on .fl{color:#fff}
-#fe .fui{background:var(--icebg);box-shadow:inset 0 2px 0 var(--edge)}#fe .side:not(.desk) .fui{box-shadow:inset 2px 0 0 var(--edge)}
 #fe .fbar{background:linear-gradient(#0a1e31,#050f1b);box-shadow:inset 0 1.5px 0 rgba(108,196,238,.7)}#fe .fbar button{background:var(--u-row) 50%/100% 100%;color:#e6f2fb;padding:4px 18px}
 #fe .ftag button{border-radius:9px;background:var(--u-row) 50%/100% 100%;box-shadow:none;min-height:44px;color:#eef7fd;padding:4px 16px}
 #fe .ftag .rd{background:var(--u-ready) 50%/100% 100%}#fe .ftag.rdy .rd{color:#8dfab0}
-#fe.small .pane .frs{gap:4px}#fe.small .pane .fr{min-height:39px}#fe.small .pane .uc{height:31px}#fe.small .pane .uc .fv{line-height:1.05}#fe.small .pane .uc .fv small{font-size:12px}#fe.small .pane .fr.go2{min-height:42px;margin-top:2px}
 #fe.small .us,#fe.small .ut{--ball:24px}
 /* desktop: the board floats in the upper left and the puppets get the rest of the screen (deskAt and boardW in the script) */
-#fe .side.desk .fui{right:auto;bottom:auto;justify-content:flex-start}
-#fe .side.desk header{left:calc(var(--pw) + 16px)}#fe .side.desk .big{left:var(--pw);width:auto;right:0}
-#fe .pane.desk:not(.side) .fui{--fw:32px;padding:0;overflow:visible}#fe .pane.desk:not(.side) .fui>*{margin-left:-12px!important;margin-right:-12px!important}#fe .pane.desk:not(.side) .frs{align-self:center;width:calc(100% + 24px);max-width:640px}
-#fe .side.desk .fui h2 em{margin-top:26px;padding-right:6px;font-size:14px;letter-spacing:0;text-transform:none;white-space:nowrap;color:#ffc65a}#fe .desk .uc small{white-space:nowrap}#fe .desk .uc b{width:clamp(24px,2vw,36px)}#fe .desk .uc .fv{overflow-wrap:normal}
+#fe .side .fui{right:auto;bottom:auto;justify-content:flex-start}
+#fe .side header{left:calc(var(--pw) + 16px)}#fe .side .big{left:var(--pw);width:auto;right:0}
+#fe .pane:not(.side) .fui{--fw:32px;padding:0;overflow:visible}#fe .pane:not(.side) .fui>*{margin-left:-12px!important;margin-right:-12px!important}#fe .pane.desk:not(.side) .frs{align-self:center;width:calc(100% + 24px);max-width:640px}
+#fe .side .fui h2 em{margin-top:26px;padding-right:6px;font-size:14px;letter-spacing:0;text-transform:none;white-space:nowrap;color:#ffc65a}#fe .desk .uc small{white-space:nowrap}#fe .desk .uc b{width:clamp(24px,2vw,36px)}#fe .desk .uc .fv{overflow-wrap:normal}
 #fe .desk .frs{gap:clamp(5px,.75vh,9px)}#fe .desk .fr{--lab:clamp(92px,6.6vw,136px)}
 #fe .desk .fr:not(.go2){min-height:var(--rh);padding:0 12px 0 18px}#fe .desk .uv{width:clamp(72px,4.6vw,88px)}
 #fe .desk .fr:not(.go2) .fl,#fe .desk .uc .fv,#fe .desk .fr .fv,#fe .desk .uv{font-size:clamp(15px,.92vw,19px)}#fe .desk .fr .fv small{font-size:clamp(12px,.72vw,14px)}
@@ -239,6 +237,24 @@ button{background:var(--lift);border-radius:9px}select,.slot select,#only,#card 
 #fe .desk .fset .fnote{font-size:clamp(14px,.84vw,17px)}
 #fe .pane.desk.slim .fui{--fw:22px}#fe .desk.slim .fui h2 em{font-size:12px}#fe .desk.slim .fr:not(.go2){--lab:78px;padding:0 8px 0 12px}#fe .desk.slim .fr:not(.go2) .fl,#fe .desk.slim .fr .fv{font-size:14px;overflow-wrap:normal}#fe .desk.slim .fr .fl{margin-right:4px}#fe .desk.slim .fv>i{display:none}#fe .desk.slim .uc b{width:22px}#fe .desk.slim .tg .fv{display:none}#fe .desk.slim .tg{justify-content:center}#fe .desk.slim .tg .ut{margin:0}
 #fe .desk:has(.fcd:not(:empty))~.ftag{opacity:0}
+/* phones and handhelds: the same boards, sized for a short or narrow screen. Two columns (.two) keep the rows tall enough to tap */
+#fe .pane:not(.desk){--c:13px}
+#fe .pane:not(.desk) .fui{gap:6px}#fe .pane:not(.desk) .frs{gap:5px 8px}
+#fe .pane:not(.desk) .fr{min-height:var(--rh);padding:0 8px 0 14px;--lab:102px}#fe .pane:not(.desk) .uc{height:calc(100% - 8px)}#fe .pane:not(.desk) .fr .fl,#fe .pane:not(.desk) .fr .fv{font-size:14.5px}#fe .pane:not(.desk) .uc .fv{line-height:1.05}#fe .pane:not(.desk) .fr .fv small{font-size:11.5px}
+#fe .pane:not(.desk) .fr.go2{min-height:var(--rh);margin-top:0;padding:0}#fe .pane:not(.desk) .fr.go2 .fl{font-size:22px}
+#fe .side:not(.desk) .fui{--fw:34px;left:8px;top:8px;width:calc(var(--pw) - 12px);max-height:calc(100% - 16px);gap:6px}
+#fe .side:not(.desk) .fui>*{margin-left:-20px!important;margin-right:-20px!important}#fe .side:not(.desk) .frs{margin-bottom:-20px}
+#fe .pane:not(.desk) .fui h2{align-items:center;margin-top:-36px!important;margin-left:-32px!important;margin-bottom:-2px!important}
+#fe .pane:not(.desk):not(.side) .fui h2{margin-top:-40px!important;margin-left:-28px!important;margin-right:-12px!important}
+#fe .pane:not(.desk):not(.side) .frs{margin-bottom:-14px;align-self:center;width:calc(100% + 24px);max-width:560px}
+#fe .pane:not(.desk) .uplate{flex:none;width:186px;height:48px;font-size:18px}#fe .pane:not(.desk) .fui h2 em{margin-top:16px;flex:1;text-align:right;font-size:13px;letter-spacing:0;text-transform:none;white-space:nowrap;color:#ffc65a;padding:0 8px}
+#fe .pane:not(.desk) .fback{margin-top:16px!important;min-height:36px;font-size:14px;flex:none}
+#fe .pane.two .frs{grid-template-rows:repeat(var(--n),auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+#fe .pane.two .fr{--lab:66px;padding:0 6px 0 11px}#fe .pane.two .fr .fl,#fe .pane.two .fr .fv{font-size:13.5px;margin-right:0}#fe .pane.two .uc b{width:24px}#fe .pane.two .fr.go2{padding:0}#fe .pane.two .fr.go2 .fl{font-size:20px}
+#fe .pane.slim:not(.desk) .fui{--fw:20px}#fe .pane.slim:not(.desk) .fui h2{margin-top:-28px!important;margin-left:-18px!important}#fe .pane.slim:not(.desk) .uplate{width:136px;height:38px;font-size:14px;padding-top:5px}#fe .pane.slim:not(.desk) .fui h2 em{font-size:11px;padding:0}#fe .pane.slim:not(.desk) .fr{--lab:64px;padding:0 5px 0 9px}#fe .pane.slim:not(.desk) .fr .fl,#fe .pane.slim:not(.desk) .fr .fv{font-size:12.5px;margin-right:2px;overflow-wrap:normal}#fe .pane.slim:not(.desk) .fr .fv{padding-right:4px}#fe .pane.slim:not(.desk) .uc b{width:18px}#fe .pane.slim:not(.desk) .fv>i,#fe .pane.slim:not(.desk) .uc small,#fe .pane.slim:not(.desk) .tg .fv{display:none}#fe .pane.slim:not(.desk) .tg{justify-content:center}#fe .pane.slim:not(.desk) .tg .ut{margin:0}#fe .pane.slim:not(.desk) .fr.go2{padding:0}#fe .pane.slim:not(.desk) .fr.go2 .fl{font-size:18px}
+#tr button,#fe .ffull{background:var(--u-row) 50%/100% 100%;color:#eef7fd;border-radius:9px;font:600 16px/1 Oswald,"Arial Narrow",Impact,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 2px 0 #071626;padding:8px 18px}
+/* a new version is saved and waits for a tap (see the last script) */
+#upd{position:fixed;right:12px;bottom:12px;z-index:9;max-width:33%;border-radius:9px;background:var(--u-rowon) 50%/100% 100%;color:#fff;padding:8px 18px;font:600 15px/1.15 Oswald,"Arial Narrow",Impact,sans-serif;letter-spacing:.05em;text-transform:uppercase;text-shadow:0 1px 2px #04101c;box-shadow:0 0 14px 1px rgba(255,178,60,.5)}@media(orientation:portrait){#upd{bottom:auto;top:10px;padding:8px 12px;max-width:128px}}
 /* two columns on a short, wide screen */
 #fe .duo .fset{--fw:34px;left:8px;top:8px;width:calc(var(--pw) - 12px);max-height:calc(100% - 16px);gap:6px}
 #fe .duo .fset>*{margin-left:-20px!important;margin-right:-20px!important}
@@ -246,7 +262,7 @@ button{background:var(--lift);border-radius:9px}select,.slot select,#only,#card 
 .duo .uplate{width:186px;height:48px;font-size:18px}
 #fe .duo .fset .fback{margin-top:16px;min-height:30px;font-size:13px}
 #fe .duo .frs{grid-template-rows:repeat(var(--n),auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px 8px}
-#fe .duo .fr{min-height:clamp(38px,10.4vh,56px);--lab:72px;padding:0 6px 0 10px}#fe .duo .fr .fl{font-size:13px;margin-right:4px}
+#fe .duo .fr{min-height:var(--rh);--lab:72px;padding:0 6px 0 10px}#fe .duo .fr .fl{font-size:13px;margin-right:4px}
 .duo .uc{height:calc(100% - 8px)}#fe .duo .uc .fv{font-size:13px;line-height:1.05}#fe .duo .uc b{width:22px}.duo .us{margin-left:16px}#fe .duo .uc.tg .fv{padding-left:10px}
 #fe .duo .uv{width:58px;font-size:13px}
 #fe .duo .fset .fnote{min-height:40px;margin-left:-22px!important;margin-right:-22px!important;margin-bottom:-20px!important;border-width:4px 10px;font-size:12.5px;line-height:1.22;padding:2px}
@@ -255,7 +271,7 @@ button{background:var(--lift);border-radius:9px}select,.slot select,#only,#card 
 #fe .dock .fset h2{margin-top:-46px!important;margin-left:-30px!important}
 .dock .uplate{width:196px;height:52px;font-size:19px}#fe .dock .fset .fback{margin-top:24px}
 #fe .dock .fset .fnote{min-height:48px;margin-bottom:-22px!important;font-size:13px}
-#fe .dock .fr{min-height:42px}
+#fe .dock .fr{min-height:46px}
 #fe .fcd{left:var(--pw)}#fe .dock .fcd{left:0;top:6%}
 /* cards during a game */
 #card>div{--fw:42px;border-width:22px 20px;padding:4px 6px!important;color:#e6f2fb;scrollbar-width:none}
@@ -2766,13 +2782,15 @@ function feInput(d,a){if(performance.now()<(FE.lock||0))return;if(!$('#card').hi
 addEventListener('keydown',e=>{if(!inMenu()||setup.open||e.ctrlKey||e.metaKey||!$('#card').hidden)return;for(const d of['kb1','kb2']){const q=FE.pn[d];if(q&&q.cap){e.preventDefault();if(e.code==='Escape'){q.cap=null;q.queue=[];FE.dirty=true}else if(!e.repeat&&e.code!=='KeyP')bindFor(d,e.code);return}}
  FE.kb=true;if(e.code==='Escape'){if(FE.scr==='lobby')feGo('players');return}let hit=false;for(const d of['kb1','kb2'])for(const[k,a]of[['u','u'],['d','d'],['l','l'],['r','r'],['j','a'],['s','x'],['k','b']])if(BND[d][k].includes(e.code)){hit=true;e.preventDefault();if(!e.repeat||'udlr'.includes(a))feInput(d,a)}if(!hit&&FE.scr==='home'&&!e.repeat&&e.key.length<8)feInput('kb1','a')});
 /* ---- layout: who gets which piece of the screen ---- */
-function feViews(){const O=humans().filter(d=>FE.pn[d].open),wide=W>=H,V=[],desk=deskAt(W,H),pane=(d,x,y,w,h)=>{const side=w/h>1.12,v={d,x,y,w,h,side,desk};Object.assign(v,side?{vx:x,vy:y,vw:desk?w:w*.46,vh:h}:desk?{vx:x,vy:y,vw:w,vh:Math.round(Math.max(h*.42,h-paneRows(d,FE.pn[d]).length*54-92))}:{vx:x,vy:y,vw:w,vh:h*(FE.pn[d].v!=='main'?(H<600?.33:.38):H<600?.4:.45)});V.push(v)},cells=(n,x,y,w,h)=>{const c=wide?(n>4?3:n):n>2?2:1,q=Math.ceil(n/c);return Array.from({length:n},(_,i)=>[x+(i%c)*w/c,y+(i/c|0)*h/q,w/c,h/q])},lob=(x,y,w,h)=>V.push({x,y,w,h,vx:x,vy:y,vw:w,vh:h});
- if(FE.scr==='home'||!O.length)lob(0,0,W,H);else if(FE.scr==='players')cells(O.length,0,0,W,H-FBAR).forEach((c,i)=>pane(O[i],...c));
+function feViews(){const O=humans().filter(d=>FE.pn[d].open),wide=W>=H,V=[],desk=deskAt(W,H),pane=(d,x,y,w,h)=>{const side=w/h>1.12,n=paneRows(d,FE.pn[d]).length,two=!desk&&side&&w>=560&&n>6,v={d,x,y,w,h,side,desk,two,nr:two?Math.ceil(n/2):n};v.pw=desk?deskW(w):Math.round(w*(two?.64:w>=560?.48:.6));Object.assign(v,side?{vx:x,vy:y,vw:w,vh:h}:{vx:x,vy:y,vw:w,vh:Math.round(desk?Math.max(h*.42,h-n*54-92):Math.max(h*.28,h-n*57-74))});V.push(v)},cells=(n,x,y,w,h)=>{const c=wide?(n>4?3:n):n>2?2:1,q=Math.ceil(n/c);return Array.from({length:n},(_,i)=>[x+(i%c)*w/c,y+(i/c|0)*h/q,w/c,h/q])},lob=(x,y,w,h)=>V.push({x,y,w,h,vx:x,vy:y,vw:w,vh:h});
+ if(FE.scr==='home'||!O.length)lob(0,0,W,H);else if(FE.scr==='players')cells(O.length,0,0,W,H-(barOn()?FBAR:0)).forEach((c,i)=>pane(O[i],...c));
  else{const k=O.length,n=humans().length,lw=clamp(n*150,W/(k+1),W*.5),pw=(W-lw)/k,alone=k===n&&(desk||k>1||W<H||H<430)||!wide&&(k>1||H<900)||pw<225;if(alone)cells(k,0,0,W,H).forEach((c,i)=>pane(O[i],...c));else if(wide){lob(0,0,lw,H);O.forEach((d,i)=>pane(d,lw+pw*i,0,pw,H))}else{lob(0,0,W,H*.4);pane(O[0],0,H*.4,W,H*.6)}}
  FE.views=V;FE.small=H<600}
 /* how wide the setup board is, and when it takes two columns. On a desktop-sized screen (deskAt) it
    floats in the upper left, at most 30% wide, and the puppets get the rest */
 const deskAt=(w,h)=>w>=1000&&h>=600,deskW=w=>Math.round(clamp(w*.29,345,580)),duoAt=(w,h)=>w>=560&&h<600,boardW=(w,h)=>w<560?0:deskAt(w,h)?deskW(w):duoAt(w,h)?Math.round(w*(humans().length>2?.56:.66)):Math.min(440,w*.46);
+/* one person on a touch screen needs no bar along the bottom: Back sits on the board and the rows get the room */
+const barOn=()=>deskAt(W,H)||humans().length!==1||!FE.pn.touch||padList().some(g=>seatOf(g.index)<0&&g.index<4)||!!FE.kb;
 const FBAR=46,esc2=s=>String(s).replace(/</g,'&lt;'),box2=v=>`left:${v.x}px;top:${v.y}px;width:${v.w}px;height:${v.h}px`;
 const slideAt=r=>r.k==='seats'?r.o.indexOf(cfg.slots.filter(d=>d!=='off').length):r.o.indexOf(cfg[r.k]);
 function rowHTML(r,on,id,i){const tog=r.k==='mute'||r.k==='easy',sl=r.o&&['seats','skill','len'].includes(r.k),ar=(r.ar||r.o)&&!tog&&!sl,val=r.v!==undefined?`<span class="fv">${r.sw?`<i style="background:${r.sw}"></i>`:''}${esc2(r.v)}${r.s&&!tog?`<small>${r.s}</small>`:''}</span>`:'';
@@ -2780,11 +2798,11 @@ function rowHTML(r,on,id,i){const tog=r.k==='mute'||r.k==='easy',sl=r.o&&['seats
 function feDraw(){FE.dirty=false;feViews();const e=$('#fe'),pads=padList(),H0=humans();let h='';e.className=FE.scr+(FE.small?' small':'')+(W<H?' tall':'');
  if(FE.scr==='home')h=`<div class="fhome" data-f="home"><h1>${window.ART?`<img class="flogo" src="${ART.logo}" alt="Flop Party">`:"Flop<br>Party"}</h1><p class="fseason">Season ${SEASON.n}: ${SEASON.name}</p><p class="fpress">${pads.length?'Press any button':isTouch?'Tap to play':'Press any key'}</p><p class="fsub">${pads.length?pl(pads.length,'controller')+' connected':isTouch?'Got a controller? Connect it and press a button.':'Keyboard or controller. Up to six people, bots fill the rest.'}</p></div>`;
  else{for(const v of FE.views)if(v.d){const d=v.d,q=FE.pn[d],R=paneRows(d,q),n=FE.order.indexOf(d)+1,ci=ciOf(d);q.i=clamp(q.i,0,R.length-1);
-   const rh=v.desk?Math.round(v.side?clamp((v.h-190)/R.length-8,38,H*.06):clamp(((v.h-v.vh)*.84-40)/R.length-8,40,H*.08)):0;h+=`<section class="pane ${v.side?'side':''} ${v.desk?'desk':''} ${v.w<340?'slim':''} ${q.ready?'rdy':''}" style="${box2(v)};--pc:${COLORS[ci][1]};--vh:${v.vh}px;--vw2:${v.vw}px${rh?`;--rh:${rh}px;--pw:${deskW(v.w)}px`:''}"><header><b>P${n}</b><span>${COLORS[ci][0]}<small>${devName(d)}</small></span></header>${q.ready?'<div class="big">Ready!</div>':''}<div class="fui">${q.v!=='main'||v.desk&&v.side?`<h2><span class="${v.desk&&v.side?'uplate':''}">${q.v==='locker'?'Loadout':q.v==='btn'?'Buttons':'Player setup'}</span><em>${q.v==='locker'?trs(bank.won)+' won':''}</em></h2>`:''}<div class="frs">${R.map((r,i)=>rowHTML(r,i===q.i,d,i)).join('')}</div></div></section>`}
+   const rh=v.desk?Math.round(v.side?clamp((v.h-190)/R.length-8,38,H*.06):clamp(((v.h-v.vh)*.84-40)/R.length-8,40,H*.08)):Math.floor(clamp((v.side?v.h-90:v.h-v.vh-72)/v.nr-5,36,54)),plt=v.side||!v.desk,back=FE.scr==='players'&&!barOn();h+=`<section class="pane ${v.side?'side':''} ${v.desk?'desk':''} ${v.w<340?'slim':''} ${v.two?'two':''} ${q.ready?'rdy':''}" style="${box2(v)};--pc:${COLORS[ci][1]};--vh:${v.vh}px;--vw2:${v.vw}px;--n:${v.nr};--rh:${rh}px;--pw:${v.pw}px"><header><b>P${n}</b><span>${COLORS[ci][0]}<small>${devName(d)}</small></span></header>${q.ready?'<div class="big">Ready!</div>':''}<div class="fui">${q.v!=='main'||plt?`<h2><span class="${plt?'uplate':''}">${q.v==='locker'?'Loadout':q.v==='btn'?'Buttons':'Player setup'}</span><em>${q.v==='locker'?trs(bank.won)+' won':''}</em>${back&&q.v==='main'?'<button class="fback" data-f="tohome">Back</button>':''}</h2>`:''}<div class="frs">${R.map((r,i)=>rowHTML(r,i===q.i,d,i)).join('')}</div></div></section>`}
   if(FE.scr==='players'){const un=pads.filter(g=>seatOf(g.index)<0&&g.index<4),J=[];if(isTouch&&!H0.length)J.push('<button data-f="join|touch">Join with touch</button>');if(!isTouch||FE.kb)for(const[d,t]of[['kb1',actName('kb1','j')],['kb2',actName('kb2','j')]])if(ciOf(d)<0)J.push(`<button data-f="join|${d}"><kbd>${t}</kbd> ${d==='kb1'?'Left keyboard':'Right keyboard'}</button>`);
    if(!H0.length)h+=`<div class="fempty"><h2>Who's playing?</h2><p>Press a button on every controller you want in.</p></div>`;
-   h+=`<footer class="fbar"><button data-f="tohome">Back</button><span>${un.length?`${un.map(g=>'Controller '+(g.index+1)).join(', ')}: press a button to join`:H0.length?'Everyone ready? The lobby is next.':'Waiting for players'}</span>${J.join('')}</footer>`}
-  else{const L=FE.views.find(v=>!v.d);if(L){const R=setupRows();FE.row=clamp(FE.row,0,R.length-1);const mini=(L.w-boardW(L.w,L.h))/H0.length<118,desk=deskAt(L.w,L.h),rh=Math.round(clamp((L.h-215)/R.length-8,38,L.h*.056));h+=`<div class="flob ${desk?'desk':L.w<560?'dock':duoAt(L.w,L.h)?'duo':''}" style="${box2(L)};${desk?`--rh:${rh}px;`:''}--pw:${boardW(L.w,L.h)}px;--n:${Math.ceil(R.length/2)}"><div class="fset"><h2><span class="uplate">Party setup</span><button class="fback" data-f="toplay">${H0[0]&&isPad(H0[0])?`<kbd>${actName(H0[0],'k')}</kbd> `:''}Players</button></h2><div class="frs">${R.map((r,i)=>rowHTML(r,i===FE.row,'set',i)).join('')}</div><p class="fnote"><span>${R[FE.row].n||''}</span></p></div><div class="fcd" id="fcd"></div><div class="fwait">${H0.length>1?`${H0.filter(d=>FE.pn[d].ready).length} of ${H0.length} ready`:''}</div></div>`;
+   if(barOn())h+=`<footer class="fbar"><button data-f="tohome">Back</button><span>${un.length?`${un.map(g=>'Controller '+(g.index+1)).join(', ')}: press a button to join`:H0.length?'Everyone ready? The lobby is next.':'Waiting for players'}</span>${J.join('')}</footer>`}
+  else{const L=FE.views.find(v=>!v.d);if(L){const R=setupRows();FE.row=clamp(FE.row,0,R.length-1);const mini=(L.w-boardW(L.w,L.h))/H0.length<118,desk=deskAt(L.w,L.h),duo=duoAt(L.w,L.h),rh=duo?Math.floor(clamp((L.h-122-15.5*Math.ceil(String(R[FE.row].n||'').replace(/<[^>]*>/g,'').length*6.6/(boardW(L.w,L.h)-70)))/Math.ceil(R.length/2)-4,36,56)):Math.round(clamp((L.h-215)/R.length-8,38,L.h*.056));h+=`<div class="flob ${desk?'desk':L.w<560?'dock':duoAt(L.w,L.h)?'duo':''}" style="${box2(L)};${desk||duo?`--rh:${rh}px;`:''}--pw:${boardW(L.w,L.h)}px;--n:${Math.ceil(R.length/2)}"><div class="fset"><h2><span class="uplate">Party setup</span><button class="fback" data-f="toplay">${H0[0]&&isPad(H0[0])?`<kbd>${actName(H0[0],'k')}</kbd> `:''}Players</button></h2><div class="frs">${R.map((r,i)=>rowHTML(r,i===FE.row,'set',i)).join('')}</div><p class="fnote"><span>${R[FE.row].n||''}</span></p></div><div class="fcd" id="fcd"></div><div class="fwait">${H0.length>1?`${H0.filter(d=>FE.pn[d].ready).length} of ${H0.length} ready`:''}</div></div>`;
      for(const d of H0){const q=FE.pn[d],n=FE.order.indexOf(d)+1,t=d==='touch';if(!q.open)h+=`<div class="ftag ${mini&&H0.length>1?'mini':''} ${q.ready?'rdy':''}" id="ft-${d}" style="--pc:${COLORS[ciOf(d)][1]}"><b>P${n}</b><button data-f="locker|${d}">${t?'':`<kbd>${actName(d,'s')}</kbd>`}<span>Loadout</span></button><button class="rd" data-f="ready|${d}">${t?'':`<kbd>${actName(d,'j')}</kbd>`}<span>${q.ready?'Ready!':'Ready up'}</span></button></div>`}}}
  }
  h+=`<button class="ffull" data-f="full">Full screen</button>`;if(snd.ctx&&snd.ctx.state!=='running'&&H0.length&&!cfg.mute)h+='<p class="fsnd">Tap the screen once to turn the sound on</p>';const sc=[...e.querySelectorAll('.frs')].map(o=>o.scrollTop);e.innerHTML=h;const F2=e.querySelectorAll('.frs');if(F2.length===sc.length)F2.forEach((o,i)=>o.scrollTop=sc[i]);for(const o of e.querySelectorAll('.fr.on'))o.scrollIntoView({block:'nearest'});if(document.fullscreenElement||matchMedia('(display-mode:standalone)').matches||matchMedia('(display-mode:fullscreen)').matches||navigator.standalone)e.querySelector('.ffull').hidden=true}
@@ -2825,9 +2843,9 @@ function artView(c,x,y,w,h,name,s,ox,oy,o={}){const t=plate(name),u=plM.uniforms
 const fv=new T.Vector3();
 function drawMenu(dt){if(feTick(dt))return;FE.gl=true;fsP.visible=true;ren.setScissorTest(true);ren.shadowMap.autoUpdate=false;const HU=humans(),c=FE.cam;
  feRing.forEach((m,i)=>{const p=P[i];m.visible=!!p;if(!p)return;const r=p.human&&FE.pn[p.dev]&&FE.pn[p.dev].ready;m.position.set(p.x,.012,p.z);m.material.color.set(p.human?p.col:'#6f8fae').lerp(tc.set('#ffffff'),p.human?.35:0);m.material.opacity=p.human?1:.5;m.children[0].material.color.copy(m.material.color);m.children[0].material.opacity=r?.45+.2*Math.sin(FE.t*6):p.human?.22:.08});
- for(const v of FE.views){const w=v.vw,h=v.vh,vp=v.desk&&v.side?deskW(w):0,asp=(w-vp)/h;let hide=[];c.aspect=asp;c.clearViewOffset();
-  if(v.d){const p=P.find(p=>p.dev===v.d);if(!p)continue;hide=P.filter(q=>q!==p&&q.rig.root.visible);c.aspect=w/h;c.fov=30;const t=Math.tan(c.fov*Math.PI/360),d=Math.max((v.desk?1.64:1.52)/t,1.12/(t*asp)),a=Math.sin(FE.t*.55+p.i)*.42;c.position.set(p.x+Math.sin(a)*d,1.35,p.z+Math.cos(a)*d);if(vp)c.setViewOffset(w,h,-vp/2,0,w,h);c.updateProjectionMatrix();c.lookAt(p.x,v.desk?1.3:1.2,p.z);
-   for(const q of hide)q.rig.root.visible=false;const rv=feRing.map(m=>m.visible);feRing.forEach((m,i)=>m.visible=P[i]===p);const s=Math.max(w/1580,h/870);artView(c,v.vx,v.vy,w,h,'lobby',s,clamp((w+vp)/2-(1101+a*150)*s,w-1672*s,0),clamp(h*.88-761*s,h-941*s,0),{blur:v.desk?0:1.2,dim:.95,mirror:.5});feRing.forEach((m,i)=>m.visible=rv[i]);for(const q of hide)q.rig.root.visible=true;continue}
+ for(const v of FE.views){const w=v.vw,h=v.vh,vp=v.d&&v.side?v.pw:0,asp=(w-vp)/h;let hide=[];c.aspect=asp;c.clearViewOffset();
+  if(v.d){const p=P.find(p=>p.dev===v.d);if(!p)continue;hide=P.filter(q=>q!==p&&q.rig.root.visible);c.aspect=w/h;c.fov=30;const t=Math.tan(c.fov*Math.PI/360),d=Math.max((v.side||v.desk?1.64:1.52)/t,1.12/(t*asp)),a=Math.sin(FE.t*.55+p.i)*.42;c.position.set(p.x+Math.sin(a)*d,1.35,p.z+Math.cos(a)*d);if(vp)c.setViewOffset(w,h,-vp/2,0,w,h);c.updateProjectionMatrix();c.lookAt(p.x,v.side||v.desk?1.3:1.2,p.z);
+   for(const q of hide)q.rig.root.visible=false;const rv=feRing.map(m=>m.visible);feRing.forEach((m,i)=>m.visible=P[i]===p);const s=Math.max(w/1580,h/870);artView(c,v.vx,v.vy,w,h,'lobby',s,clamp((w+vp)/2-(1101+a*150)*s,w-1672*s,0),clamp(h*.88-761*s,h-941*s,0),{blur:v.side||v.desk?0:1.2,dim:.95,mirror:.5});feRing.forEach((m,i)=>m.visible=rv[i]);for(const q of hide)q.rig.root.visible=true;continue}
   if(FE.scr==='home'){const z=1.035+.02*Math.sin(FE.t*.13),s=Math.max(w/1672,h/941)*z,fx=asp<1.2?905:836;c.fov=34;c.position.set(0,2.4,11);c.updateProjectionMatrix();c.lookAt(0,2.4,0);artView(c,v.vx,v.vy,w,h,'home',s,clamp(w/2-fx*s+Math.sin(FE.t*.17)*8,w-1672*s,0),clamp((h-941*s)*.6,h-941*s,0),{only:true});continue}
   // lobby: a level camera, moved up and down with the lens so the ice in the art and the floor under the players agree
   const desk=deskAt(w,h),dock=w<560,pw=boardW(w,h),duo=duoAt(w,h),hx=P.filter(p=>p.human).map(p=>p.x),cx=duo&&hx.length?(Math.min(...hx)+Math.max(...hx))/2:0,ext=duo?Math.max(...hx.map(x=>Math.abs(x-cx)),.4)+.72:Math.max(...P.filter(p=>p.human||!dock).map(p=>Math.abs(p.x)),1)+.72,pp=Math.min((dock?h*.235:h*(desk?.56:.48))/2.1,(w-pw)/(2*ext)),d=9.4,ch=1.32,yF=dock?h*.45:h*.83,yh=yF-ch*pp;c.fov=Math.atan(h/2/(d*pp))*360/Math.PI;c.position.set(cx+Math.sin(FE.t*.22)*.22,ch,1.3+d);c.rotation.set(0,Math.sin(FE.t*.22)*.022,0);c.setViewOffset(w,h,-pw/2,h/2-yh,w,h);c.updateProjectionMatrix();c.updateMatrixWorld();
@@ -4842,8 +4860,19 @@ window.SONG="SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//uAAAA
 </script>
 <script>
 {const o=document.getElementById('off'),app=matchMedia('(display-mode:standalone)').matches||matchMedia('(display-mode:fullscreen)').matches||navigator.standalone,ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
-if('serviceWorker'in navigator){if(!app)o.textContent='';
- navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{o.textContent=app?'':ios?'Want it full screen? Tap Share, then Add to Home Screen.':'Want it as an app? Open the browser menu, then Add to Home screen.'}).catch(()=>{o.textContent=''})}
+/* New versions. sw.js opens the saved copy, so the page looks for a newer one: when it opens, when it comes back into view and
+   every half hour, never during a game. Once the new copy is saved, the title screen loads it by itself. In the setup screens a
+   button offers it, and a game is left alone. */
+if('serviceWorker'in navigator){const SW=navigator.serviceWorker,el=i=>document.getElementById(i),inMenu=()=>!el('menu').hidden,hint=app?'':ios?'Want it full screen? Tap Share, then Add to Home Screen.':'Want it as an app? Open the browser menu, then Add to Home screen.';
+ let reg=null,old=!!SW.controller,ready=false,last=0,btn=null;if(!app)o.textContent='';
+ const load=()=>{if(ready==='go')return;ready='go';location.reload()},
+  look=()=>{if(!reg||ready||document.hidden||!inMenu()||Date.now()-last<3e5)return;last=Date.now();reg.update().catch(()=>{})},
+  offer=()=>{if(!ready)return;if(inMenu()&&el('fe').classList.contains('home')&&!document.hidden){load();return}
+   if(!btn){btn=document.createElement('button');btn.id='upd';btn.textContent='New version ready. Load it';btn.onclick=load;document.body.append(btn)}btn.hidden=!inMenu()||!el('card').hidden},
+  coming=()=>{const w=reg.installing;if(!w||!old)return;o.textContent='A new version is downloading. Stay here and it opens by itself.';w.addEventListener('statechange',()=>{if(w.state==='redundant')o.textContent=hint})};
+ SW.addEventListener('controllerchange',()=>{if(!old){old=true;return}if(ready)return;ready=true;offer();setInterval(offer,700)});
+ SW.register('sw.js',{updateViaCache:'none'}).then(r=>{reg=r;last=Date.now();r.addEventListener('updatefound',coming);coming();return SW.ready}).then(()=>{if(!(old&&reg.installing))o.textContent=hint}).catch(()=>{o.textContent=''});
+ document.addEventListener('visibilitychange',look);addEventListener('online',look);setInterval(look,18e5)}
 if(app){const f=document.getElementById('full');if(f)f.style.display='none'}
 }
 </script>
